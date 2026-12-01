@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
+import { complaintsCsv } from './csv.js'
 import './style.css'
+import './admin.css'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -151,7 +153,7 @@ function formatDate(value) {
 }
 
 async function renderAdmin() {
-  shell('<section class="admin-section"><div class="wrap"><span class="section-number">PENGELOLA</span><h1>Dashboard aduan</h1><div id="admin-content"></div></div></section>', true)
+  shell('<section class="admin-section"><div class="wrap"><span class="section-number">RUANG PENGELOLA</span><h1>Dashboard aduan</h1><div id="admin-content"></div></div></section>', true)
   const content = document.querySelector('#admin-content')
   if (!supabase) return showMessage(content, 'Koneksi Supabase belum diatur. Isi variabel lingkungan.')
   const { data: { session }, error } = await supabase.auth.getSession()
@@ -253,28 +255,135 @@ async function renderComplaints(content) {
   const { data, error } = await supabase.from('complaints').select('id,ticket_code,category,subject,description,reporter_name,contact,status,admin_note,created_at').order('created_at', { ascending: false }).limit(100)
   if (error) return showMessage(content, errorText(error))
   content.replaceChildren()
-  const summary = document.createElement('p')
-  summary.className = 'admin-summary'
-  summary.textContent = `${data.length} aduan terbaru · maksimal 100 ditampilkan`
-  content.append(summary)
-  if (!data.length) {
-    const empty = document.createElement('p')
-    empty.textContent = 'Belum ada aduan.'
-    content.append(empty)
-    return
+  const overview = document.createElement('div')
+  overview.className = 'admin-overview'
+  const intro = document.createElement('div')
+  intro.innerHTML = '<p class="admin-kicker">IKHTISAR ADUAN</p><h2>Pantau setiap laporan.</h2><p>Kelola tindak lanjut dan unduh arsip aduan dari satu tempat.</p>'
+  const exportButton = document.createElement('button')
+  exportButton.className = 'button button--dark admin-export'
+  exportButton.type = 'button'
+  exportButton.innerHTML = '<span aria-hidden="true">↓</span> Ekspor seluruh CSV'
+  const exportMessage = document.createElement('p')
+  exportMessage.className = 'admin-export-message'
+  exportMessage.setAttribute('role', 'status')
+  exportButton.addEventListener('click', () => exportComplaints(exportButton, exportMessage))
+  const exportArea = document.createElement('div')
+  exportArea.className = 'admin-export-area'
+  exportArea.append(exportButton, exportMessage)
+  overview.append(intro, exportArea)
+  content.append(overview)
+  const stats = document.createElement('div')
+  stats.className = 'admin-stats'
+  const updateStats = () => {
+    const statItems = [
+      ['Ditampilkan', data.length, '100 aduan terbaru'],
+      ['Perlu ditinjau', data.filter((item) => item.status === 'diterima').length, 'Status diterima'],
+      ['Dalam proses', data.filter((item) => ['ditinjau', 'ditindaklanjuti'].includes(item.status)).length, 'Sedang ditangani'],
+      ['Selesai', data.filter((item) => item.status === 'selesai').length, 'Sudah ditutup'],
+    ]
+    stats.replaceChildren()
+    statItems.forEach(([label, count, hint]) => {
+      const card = document.createElement('div')
+      card.className = 'admin-stat'
+      const name = document.createElement('span')
+      name.textContent = label
+      const number = document.createElement('strong')
+      number.textContent = count
+      const detail = document.createElement('small')
+      detail.textContent = hint
+      card.append(name, number, detail)
+      stats.append(card)
+    })
   }
+  updateStats()
+  content.append(stats)
+  const section = document.createElement('section')
+  section.className = 'admin-workspace'
+  const heading = document.createElement('div')
+  heading.className = 'admin-workspace-heading'
+  heading.innerHTML = '<div><p class="admin-kicker">DAFTAR LAPORAN</p><h2>Aduan masuk</h2></div>'
+  const controls = document.createElement('div')
+  controls.className = 'admin-controls'
+  const search = document.createElement('input')
+  search.type = 'search'
+  search.placeholder = 'Cari kode, judul, atau pelapor'
+  search.setAttribute('aria-label', 'Cari aduan')
+  const filter = document.createElement('select')
+  filter.setAttribute('aria-label', 'Filter status')
+  filter.add(new Option('Semua status', ''))
+  Object.entries(statuses).forEach(([value, label]) => filter.add(new Option(label, value)))
+  controls.append(search, filter)
+  heading.append(controls)
+  const resultCount = document.createElement('p')
+  resultCount.className = 'admin-result-count'
   const list = document.createElement('div')
   list.className = 'admin-list'
-  data.forEach((complaint) => list.append(makeComplaintCard(complaint)))
-  content.append(list)
+  const updateList = () => {
+    const query = search.value.trim().toLocaleLowerCase('id-ID')
+    const filtered = data.filter((item) => (!filter.value || item.status === filter.value) &&
+      [item.ticket_code, item.subject, item.reporter_name].some((value) => String(value || '').toLocaleLowerCase('id-ID').includes(query)))
+    resultCount.textContent = `${filtered.length} dari ${data.length} aduan terbaru · maksimal 100 ditampilkan`
+    list.replaceChildren()
+    if (!filtered.length) {
+      const empty = document.createElement('p')
+      empty.className = 'admin-empty'
+      empty.textContent = data.length ? 'Tidak ada aduan yang cocok.' : 'Belum ada aduan.'
+      list.append(empty)
+    } else filtered.forEach((complaint) => list.append(makeComplaintCard(complaint, () => {
+      updateStats()
+      if (filter.value) updateList()
+    })))
+  }
+  search.addEventListener('input', updateList)
+  filter.addEventListener('change', updateList)
+  section.append(heading, resultCount, list)
+  content.append(section)
+  updateList()
 }
 
-function makeComplaintCard(item) {
+async function exportComplaints(button, message) {
+  button.disabled = true
+  message.textContent = 'Menyiapkan CSV…'
+  try {
+    const items = []
+    const pageSize = 1000
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase.from('complaints')
+        .select('id,ticket_code,category,subject,description,reporter_name,contact,status,admin_note,created_at')
+        .order('created_at', { ascending: false }).order('id', { ascending: false })
+        .range(offset, offset + pageSize - 1)
+      if (error) throw error
+      items.push(...data)
+      if (data.length < pageSize) break
+    }
+    const blob = new Blob([complaintsCsv(items, categories, statuses)], { type: 'text/csv;charset=utf-8' })
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = `aduan-suara-informatika-${new Date().toISOString().slice(0, 10)}.csv`
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000)
+    message.textContent = `${items.length} aduan diunduh.`
+  } catch (error) {
+    message.textContent = `Ekspor gagal: ${errorText(error)}`
+  } finally {
+    button.disabled = false
+  }
+}
+
+function makeComplaintCard(item, onSaved) {
   const article = document.createElement('article')
   article.className = 'admin-card'
   const meta = document.createElement('p')
   meta.className = 'admin-card-meta'
   meta.textContent = `${item.ticket_code} · ${categories[item.category]} · ${formatDate(item.created_at)}`
+  const badge = document.createElement('span')
+  badge.className = `admin-status admin-status--${item.status}`
+  badge.textContent = statuses[item.status] || item.status
+  const head = document.createElement('div')
+  head.className = 'admin-card-head'
+  head.append(meta, badge)
   const title = document.createElement('h2')
   title.textContent = item.subject
   const description = document.createElement('p')
@@ -283,6 +392,9 @@ function makeComplaintCard(item) {
   const reporter = document.createElement('p')
   reporter.className = 'admin-reporter'
   reporter.textContent = `Pelapor: ${item.reporter_name || 'Anonim'}${item.contact ? ` · Kontak: ${item.contact}` : ''}`
+  const body = document.createElement('div')
+  body.className = 'admin-card-body'
+  body.append(description, reporter)
   const form = document.createElement('form')
   form.className = 'admin-update'
   const statusLabel = document.createElement('label')
@@ -316,9 +428,17 @@ function makeComplaintCard(item) {
     button.disabled = true
     const { data, error } = await supabase.rpc('update_complaint_status', { p_id: item.id, p_status: select.value, p_admin_note: note.value || null })
     button.disabled = false
-    showMessage(message, error ? errorText(error) : data?.ok ? 'Perubahan tersimpan.' : data?.error, data?.ok && !error ? 'success' : 'error')
+    const saved = data?.ok && !error
+    showMessage(message, error ? errorText(error) : saved ? 'Perubahan tersimpan.' : data?.error, saved ? 'success' : 'error')
+    if (saved) {
+      item.status = select.value
+      item.admin_note = note.value
+      badge.className = `admin-status admin-status--${item.status}`
+      badge.textContent = statuses[item.status] || item.status
+      onSaved()
+    }
   })
-  article.append(meta, title, description, reporter, form)
+  article.append(head, title, body, form)
   return article
 }
 
