@@ -1,5 +1,5 @@
 .admin-section {
-  background: #f5f6f1;
+  background: #f5f5f5;
   padding: 64px 0 120px;
 }
 
@@ -14,8 +14,8 @@
   justify-content: space-between;
   gap: 30px;
   padding: 36px 40px;
-  color: #f3f7ef;
-  background: #20372d;
+  color: #f5f5f5;
+  background: #171717;
   border-radius: 14px;
 }
 
@@ -24,7 +24,7 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .16em;
-  color: #a7b7a7;
+  color: #bdbdbd;
 }
 
 .admin-overview h2 {
@@ -35,7 +35,7 @@
 
 .admin-overview p:last-child {
   margin: 0;
-  color: #c8d4c9;
+  color: #d4d4d4;
   line-height: 1.55;
 }
 
@@ -43,15 +43,15 @@
 .admin-export {
   min-height: 48px;
   gap: 12px;
-  color: #20372d;
-  background: #d5e682;
+  color: #171717;
+  background: #dedede;
 }
-.admin-export:hover { background: #e2eea6; }
+.admin-export:hover { background: #f0f0f0; }
 .admin-export span { font-size: 22px; line-height: 1; }
 .admin-export-message {
   min-height: 20px;
   margin: 9px 0 0;
-  color: #dce9d4;
+  color: #e5e5e5;
   font-size: 12px;
   text-align: right;
 }
@@ -69,16 +69,16 @@
   gap: 10px;
   min-height: 148px;
   padding: 23px 26px;
-  border: 1px solid #e0e6dd;
+  border: 1px solid #e5e5e5;
   border-radius: 12px;
   background: #fff;
 }
-.admin-stat span { color: #586a5d; font-size: 13px; font-weight: 700; }
+.admin-stat span { color: #525252; font-size: 13px; font-weight: 700; }
 .admin-stat strong { font-size: 38px; line-height: 1; letter-spacing: -.05em; }
-.admin-stat small { color: #89978b; font-size: 12px; }
+.admin-stat small { color: #737373; font-size: 12px; }
 
 .admin-workspace {
-  border: 1px solid #e0e6dd;
+  border: 1px solid #e5e5e5;
   border-radius: 14px;
   padding: 32px;
   background: #fff;
@@ -89,7 +89,7 @@
   align-items: end;
   gap: 24px;
 }
-.admin-workspace-heading .admin-kicker { color: #7b8e7b; }
+.admin-workspace-heading .admin-kicker { color: #737373; }
 .admin-workspace-heading h2 {
   margin: 0;
   font-size: 30px;
@@ -100,16 +100,16 @@
 .admin-controls select {
   height: 44px;
   padding: 0 14px;
-  border: 1px solid #d8e1d5;
+  border: 1px solid #d4d4d4;
   border-radius: 6px;
-  background: #fafcf8;
-  color: #20372d;
+  background: #fafafa;
+  color: #171717;
   font-size: 13px;
 }
 .admin-controls input { width: min(34vw, 280px); }
 .admin-result-count {
   margin: 17px 0 20px;
-  color: #78887b;
+  color: #737373;
   font-size: 12px;
 }
 .admin-list { gap: 12px; }
@@ -118,25 +118,25 @@
 .admin-card-meta { margin: 0; line-height: 1.5; }
 .admin-card h2 { margin: 13px 0 18px; font-size: 22px; }
 .admin-card-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, .4fr); gap: 24px; }
-.admin-description { margin: 0; color: #3c4e41; font-size: 14px; }
+.admin-description { margin: 0; color: #404040; font-size: 14px; }
 .admin-reporter { margin: 0; line-height: 1.6; }
 .admin-status {
   flex: none;
   padding: 7px 10px;
   border-radius: 50px;
-  background: #edf1e8;
-  color: #405d42;
+  background: #ededed;
+  color: #525252;
   font-size: 11px;
   font-weight: 800;
 }
-.admin-status--diterima { background: #f8e9d9; color: #8b552b; }
-.admin-status--ditinjau { background: #e8edfa; color: #435c95; }
-.admin-status--ditindaklanjuti { background: #e5f1ed; color: #316957; }
-.admin-status--selesai { background: #e9f1dc; color: #436326; }
+.admin-status--diterima { background: #e5e5e5; color: #525252; }
+.admin-status--ditinjau { background: #ededed; color: #525252; }
+.admin-status--ditindaklanjuti { background: #e5e5e5; color: #404040; }
+.admin-status--selesai { background: #e5e5e5; color: #525252; }
 .admin-update { grid-template-columns: 190px minmax(200px, 1fr) auto; margin-top: 20px; padding-top: 20px; }
 .admin-update select, .admin-update textarea { min-height: 44px; padding: 10px 12px; }
 .admin-update .button { min-height: 44px; gap: 10px; white-space: nowrap; }
-.admin-empty { padding: 50px 24px; text-align: center; color: #708273; background: #f8faf6; border-radius: 8px; }
+.admin-empty { padding: 50px 24px; text-align: center; color: #737373; background: #fafafa; border-radius: 8px; }
 
 @media (max-width: 1000px) {
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
