@@ -30,7 +30,7 @@ function shell(content, isAdmin = false) {
   app.innerHTML = `
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Suara Informatika, beranda"><span class="brand-mark">S<span>.</span></span><span>Suara<br>Informatika</span></a>
+        <a class="brand" href="/" aria-label="Suara Informatika, beranda"><img class="brand-mark" src="/icon-web.jpg" alt="" width="44" height="44"><span>Suara<br>Informatika</span></a>
         <nav aria-label="Navigasi utama">
           <a href="/#buat-aduan">Buat aduan</a>
           <a href="/#cek-status">Cek status</a>

@@ -5,6 +5,7 @@
 @media(prefers-reduced-motion:no-preference){.hero-copy{animation:rise .7s both}.ticket-visual{animation:rise .8s .12s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
 .brand-mark{display:flex;align-items:center;justify-content:center;letter-spacing:-.08em}
 .brand-mark span{align-self:center;color:#d7e674}
+.brand-mark:where(img){display:block;object-fit:cover;background:none}
 .hero-lead,.section-intro>p,.status-section p{color:#262626}
 .hero-footnote,.section-number,.optional,.form-hint{color:#525252}
 .status-section .section-number{color:#525252}
