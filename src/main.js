@@ -2,14 +2,16 @@ import { createClient } from '@supabase/supabase-js'
 import { complaintsCsv } from './csv.js'
 import './style.css'
 import './admin.css'
+import './extra.css'
+import { appConfig, helpResources } from './config.js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 const adminPath = normalizeAdminPath(import.meta.env.VITE_ADMIN_PATH || '/pengelola')
 const supabase = url && key ? createClient(url, key) : null
 const app = document.querySelector('#app')
-const categories = { akademik: 'Akademik', fasilitas: 'Fasilitas', layanan: 'Layanan', lainnya: 'Lainnya' }
-const statuses = { diterima: 'Diterima', ditinjau: 'Ditinjau', ditindaklanjuti: 'Ditindaklanjuti', selesai: 'Selesai' }
+const categories = { jurusan: 'Jurusan', himpunan: 'Himpunan', pribadi: 'Pribadi (Mental Health)' }
+const statuses = { baru: 'Baru', menunggu_rapat: 'Menunggu rapat', diproses: 'Diproses', dibahas: 'Dibahas', selesai: 'Selesai' }
 
 function normalizeAdminPath(path) {
   const clean = `/${String(path).replace(/^\/+|\/+$/g, '')}`
@@ -30,7 +32,7 @@ function shell(content, isAdmin = false) {
   app.innerHTML = `
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Suara Informatika, beranda"><img class="brand-mark" src="/icon-web.jpg" alt="" width="44" height="44"><span>Suara<br>Informatika</span></a>
+        <a class="brand" href="/" aria-label="Suara Informatika, beranda"><img class="brand-mark" src="/icon-web.jpg" alt="" width="44" height="44"><span>Suara Informatika</span></a>
         <nav aria-label="Navigasi utama">
           <a href="/#buat-aduan">Buat aduan</a>
           <a href="/#cek-status">Cek status</a>
@@ -56,10 +58,10 @@ function renderPublic() {
           <h1>Sampaikan aduan.<br><em>Pantau tindak lanjutnya.</em></h1>
           <p class="hero-lead">Tulis hal yang perlu diperhatikan. Setelah terkirim, Anda mendapat kode tiket untuk memeriksa status tanpa membuat akun.</p>
           <a class="button button--dark" href="#buat-aduan">Buat aduan <span aria-hidden="true">↗</span></a>
-          <p class="hero-footnote">Empat kategori aduan. Satu kode untuk setiap laporan.</p>
+          <p class="hero-footnote">Tiga kanal: jurusan, himpunan, dan pribadi. Satu kode untuk setiap laporan.</p>
         </div>
         <div class="ticket-visual" aria-hidden="true">
-          <div class="visual-top"><span>SUARA / INFORMATIKA</span><span>01 — 04</span></div>
+          <div class="visual-top"><span>SUARA / INFORMATIKA</span><span>01 — 03</span></div>
           <div class="visual-middle"><span class="visual-symbol">“</span><span class="visual-lines"><i></i><i></i><i></i></span></div>
           <div class="visual-bottom"><span>ADUAN DITERIMA</span><strong>SI-••••••••</strong></div>
           <div class="visual-orbit"></div>
@@ -69,12 +71,12 @@ function renderPublic() {
 
     <section id="buat-aduan" class="form-section">
       <div class="wrap section-grid">
-        <div class="section-intro"><span class="section-number">01 / KIRIM</span><h2>Buat aduan</h2><p>Jelaskan kejadian dengan cukup rinci agar pengelola dapat menindaklanjuti. Nama dan kontak boleh dikosongkan.</p><div class="side-rule"></div><p class="small-copy">Jangan masukkan kata sandi atau data pribadi orang lain dalam isi aduan.</p></div>
+        <div class="section-intro"><span class="section-number">01 / KIRIM</span><h2>Buat aduan</h2><p>Jelaskan kejadian dengan cukup rinci agar pengelola dapat menindaklanjuti. Anda bisa mengirim secara anonim.</p><div class="side-rule"></div><p class="small-copy">Jangan masukkan kata sandi atau data pribadi orang lain dalam isi aduan.</p></div>
         <form id="complaint-form" class="form-panel" novalidate>
-          <div class="form-row"><label for="category">Kategori <span aria-hidden="true">*</span></label><select id="category" name="category" required><option value="">Pilih kategori</option><option value="akademik">Akademik</option><option value="fasilitas">Fasilitas</option><option value="layanan">Layanan</option><option value="lainnya">Lainnya</option></select></div>
-          <div class="form-row"><label for="subject">Judul aduan <span aria-hidden="true">*</span></label><input id="subject" name="subject" minlength="5" maxlength="120" required placeholder="Ringkas masalah dalam satu kalimat"></div>
+          <div class="form-row"><label for="category">Kategori <span aria-hidden="true">*</span></label><select id="category" name="category" required><option value="">Pilih kanal aduan</option><option value="jurusan">Jurusan (akademik, fasilitas, dosen)</option><option value="himpunan">Himpunan (kegiatan, pengurus, keuangan)</option><option value="pribadi">Pribadi (mental health)</option></select></div>
+          <div class="form-row"><label for="subject">Judul aduan <span id="subject-required" aria-hidden="true">*</span></label><input id="subject" name="subject" minlength="5" maxlength="120" required placeholder="Ringkas masalah dalam satu kalimat"></div>
           <div class="form-row"><label for="description">Isi aduan <span aria-hidden="true">*</span></label><textarea id="description" name="description" minlength="20" maxlength="5000" rows="6" required placeholder="Apa yang terjadi, di mana, dan kapan?"></textarea></div>
-          <div class="form-pair"><div class="form-row"><label for="reporter_name">Nama <span class="optional">Opsional</span></label><input id="reporter_name" name="reporter_name" maxlength="100" autocomplete="name" placeholder="Nama Anda"></div><div class="form-row"><label for="contact">Kontak <span class="optional">Opsional</span></label><input id="contact" name="contact" maxlength="200" placeholder="Email atau nomor yang bisa dihubungi"></div></div>
+          <label class="check-row" for="is_anonymous"><input type="checkbox" id="is_anonymous" name="is_anonymous" checked><span><strong>Kirim secara anonim</strong><br>Nama dan kontak tidak disimpan. Anda tetap bisa memantau lewat kode tiket.</span></label><div id="identity" hidden><div class="form-pair"><div class="form-row"><label for="reporter_name">Nama <span class="optional">Opsional</span></label><input id="reporter_name" name="reporter_name" maxlength="100" autocomplete="name" placeholder="Nama Anda"></div><div class="form-row"><label for="contact">Kontak <span class="optional">Opsional</span></label><input id="contact" name="contact" maxlength="200" placeholder="Email atau nomor yang bisa dihubungi"></div></div></div><div id="extra-himpunan" hidden><label class="check-row" for="involves_officials"><input type="checkbox" id="involves_officials" name="involves_officials"><span>Aduan ini menyangkut pengurus atau orang tertentu di himpunan. Aduan akan diberi penanda khusus untuk pengelola.</span></label></div><div id="extra-pribadi" hidden><p class="notice">Ruang ini untuk didengar dan diarahkan ke bantuan yang tepat, bukan pengganti psikolog atau psikiater. Jika Anda dalam bahaya sekarang, hubungi 112 jika tersedia, 119 untuk darurat kesehatan, atau pergi ke fasilitas kesehatan terdekat.</p><label class="check-row" for="is_urgent"><input type="checkbox" id="is_urgent" name="is_urgent"><span>Saya butuh ditanggapi segera.</span></label></div>
           <div class="trap" aria-hidden="true"><label for="website">Situs web</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <p id="submit-message" class="message" role="status" aria-live="polite" hidden></p>
           <button class="button button--accent" type="submit">Kirim aduan <span aria-hidden="true">↗</span></button>
@@ -89,6 +91,18 @@ function renderPublic() {
   `)
 
   const form = document.querySelector('#complaint-form')
+  const syncForm = () => {
+    const cat = form.elements.category.value
+    form.elements.subject.required = cat !== 'pribadi'
+    document.querySelector('#subject-required').hidden = cat === 'pribadi'
+    form.elements.subject.placeholder = cat === 'pribadi' ? 'Judul (boleh dikosongkan)' : 'Ringkas masalah dalam satu kalimat'
+    form.elements.description.minLength = cat === 'pribadi' ? 10 : 20
+    document.querySelector('#extra-himpunan').hidden = cat !== 'himpunan'
+    document.querySelector('#extra-pribadi').hidden = cat !== 'pribadi'
+    document.querySelector('#identity').hidden = form.elements.is_anonymous.checked
+  }
+  form.elements.category.addEventListener('change', syncForm)
+  form.elements.is_anonymous.addEventListener('change', syncForm)
   let openedAt = Date.now()
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
@@ -101,18 +115,23 @@ function renderPublic() {
     if (!supabase) return showMessage(message, 'Koneksi Supabase belum diatur. Hubungi pengelola.')
     const button = form.querySelector('button[type="submit"]')
     button.disabled = true
+    const category = form.elements.category.value
     const { data, error } = await supabase.rpc('submit_complaint', {
-      p_category: form.elements.category.value,
+      p_category: category,
       p_subject: form.elements.subject.value,
       p_description: form.elements.description.value,
+      p_is_anonymous: form.elements.is_anonymous.checked,
       p_reporter_name: form.elements.reporter_name.value || null,
       p_contact: form.elements.contact.value || null,
+      p_is_urgent: form.elements.is_urgent.checked,
+      p_involves_officials: form.elements.involves_officials.checked,
     })
     button.disabled = false
     if (error || !data?.ok) return showMessage(message, data?.error || errorText(error))
-    showMessage(message, `Aduan tersimpan. Kode tiket: ${data.ticket_code}. Salin dan simpan kode ini.`, 'success')
+    showTicket(message, data.ticket_code, category)
     document.querySelector('#ticket_code').value = data.ticket_code
     form.reset()
+    syncForm()
     openedAt = Date.now()
   })
 
@@ -139,10 +158,16 @@ function renderPublic() {
     const meta = document.createElement('p')
     meta.textContent = `${categories[data.category] || data.category} · Dikirim ${formatDate(data.created_at)}`
     result.append(heading, badge, meta)
-    if (data.admin_note) {
-      const note = document.createElement('p')
-      note.textContent = `Catatan pengelola: ${data.admin_note}`
-      result.append(note)
+    const replies = Array.isArray(data.replies) ? data.replies : []
+    if (replies.length) {
+      const title = document.createElement('h3')
+      title.textContent = 'Tanggapan pengelola'
+      result.append(title)
+      replies.forEach((reply) => {
+        const line = document.createElement('p')
+        line.textContent = `${formatDate(reply.created_at)} — ${reply.body}`
+        result.append(line)
+      })
     }
     result.hidden = false
   })
@@ -153,6 +178,7 @@ function formatDate(value) {
 }
 
 async function renderAdmin() {
+  ensureNoindex()
   shell('<section class="admin-section"><div class="wrap"><span class="section-number">RUANG PENGELOLA</span><h1>Dashboard aduan</h1><div id="admin-content"></div></div></section>', true)
   const content = document.querySelector('#admin-content')
   if (!supabase) return showMessage(content, 'Koneksi Supabase belum diatur. Isi variabel lingkungan.')
@@ -162,24 +188,29 @@ async function renderAdmin() {
   const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
   if (assuranceError) return showMessage(content, errorText(assuranceError))
   if (assurance.currentLevel !== 'aal2') return renderMfa(content, assurance.nextLevel === 'aal2')
-  const { data: allowed, error: roleError } = await supabase.rpc('is_admin')
-  if (roleError || !allowed) {
+  const { data: role, error: roleError } = await supabase.rpc('admin_role')
+  if (roleError || !role) {
     showMessage(content, 'Akun ini belum terdaftar sebagai admin. Hubungi pemilik proyek Supabase.')
     return
   }
-  await renderComplaints(content)
+  startIdleTimer()
+  await renderComplaints(content, role)
 }
 
 async function renderMfa(content, enrolled) {
   let factorId
   let secret
   let qrCode
-  if (enrolled) {
-    const { data, error } = await supabase.auth.mfa.listFactors()
-    if (error) return showMessage(content, errorText(error))
-    factorId = data?.totp?.[0]?.id
-    if (!factorId) return showMessage(content, 'Faktor MFA tidak ditemukan. Hubungi pengelola Supabase.')
+  const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors()
+  if (factorsError) return showMessage(content, errorText(factorsError))
+  const verified = factors?.totp?.[0]
+  if (verified) {
+    factorId = verified.id
+    enrolled = true
   } else {
+    for (const factor of factors?.all || []) {
+      if (factor.factor_type === 'totp' && factor.status === 'unverified') await supabase.auth.mfa.unenroll({ factorId: factor.id })
+    }
     const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Suara Informatika' })
     if (error) return showMessage(content, errorText(error))
     factorId = data.id
@@ -251,8 +282,8 @@ function renderLogin(content) {
   })
 }
 
-async function renderComplaints(content) {
-  const { data, error } = await supabase.from('complaints').select('id,ticket_code,category,subject,description,reporter_name,contact,status,admin_note,created_at').order('created_at', { ascending: false }).limit(100)
+async function renderComplaints(content, role) {
+  const { data, error } = await supabase.from('complaints').select('id,ticket_code,category,subject,description,is_anonymous,reporter_name,contact,is_urgent,involves_officials,theme,status,created_at').order('is_urgent', { ascending: false }).order('created_at', { ascending: false }).limit(100)
   if (error) return showMessage(content, errorText(error))
   content.replaceChildren()
   const overview = document.createElement('div')
@@ -276,9 +307,10 @@ async function renderComplaints(content) {
   stats.className = 'admin-stats'
   const updateStats = () => {
     const statItems = [
-      ['Ditampilkan', data.length, '100 aduan terbaru'],
-      ['Perlu ditinjau', data.filter((item) => item.status === 'diterima').length, 'Status diterima'],
-      ['Dalam proses', data.filter((item) => ['ditinjau', 'ditindaklanjuti'].includes(item.status)).length, 'Sedang ditangani'],
+      ['Ditampilkan', data.length, 'Mendesak didahulukan'],
+      ['Perlu ditinjau', data.filter((item) => item.status === 'baru').length, 'Status baru'],
+      ['Dalam proses', data.filter((item) => ['diproses', 'menunggu_rapat'].includes(item.status)).length, 'Sedang ditangani'],
+      ['Mendesak', data.filter((item) => item.is_urgent && item.status !== 'selesai').length, 'Belum selesai'],
       ['Selesai', data.filter((item) => item.status === 'selesai').length, 'Sudah ditutup'],
     ]
     stats.replaceChildren()
@@ -312,7 +344,13 @@ async function renderComplaints(content) {
   filter.setAttribute('aria-label', 'Filter status')
   filter.add(new Option('Semua status', ''))
   Object.entries(statuses).forEach(([value, label]) => filter.add(new Option(label, value)))
-  controls.append(search, filter)
+  const catFilter = document.createElement('select')
+  catFilter.setAttribute('aria-label', 'Filter kanal')
+  catFilter.add(new Option('Semua kanal', ''))
+  Object.entries(categories).forEach(([value, label]) => catFilter.add(new Option(label, value)))
+  controls.append(search)
+  if (role === 'owner') controls.append(catFilter)
+  controls.append(filter)
   heading.append(controls)
   const resultCount = document.createElement('p')
   resultCount.className = 'admin-result-count'
@@ -320,9 +358,9 @@ async function renderComplaints(content) {
   list.className = 'admin-list'
   const updateList = () => {
     const query = search.value.trim().toLocaleLowerCase('id-ID')
-    const filtered = data.filter((item) => (!filter.value || item.status === filter.value) &&
-      [item.ticket_code, item.subject, item.reporter_name].some((value) => String(value || '').toLocaleLowerCase('id-ID').includes(query)))
-    resultCount.textContent = `${filtered.length} dari ${data.length} aduan terbaru · maksimal 100 ditampilkan`
+    const filtered = data.filter((item) => (!filter.value || item.status === filter.value) && (!catFilter.value || item.category === catFilter.value) &&
+      [item.ticket_code, item.subject, item.reporter_name, item.theme].some((value) => String(value || '').toLocaleLowerCase('id-ID').includes(query)))
+    resultCount.textContent = `${filtered.length} dari ${data.length} aduan · maksimal 100, mendesak didahulukan`
     list.replaceChildren()
     if (!filtered.length) {
       const empty = document.createElement('p')
@@ -332,10 +370,11 @@ async function renderComplaints(content) {
     } else filtered.forEach((complaint) => list.append(makeComplaintCard(complaint, () => {
       updateStats()
       if (filter.value) updateList()
-    })))
+    }, role)))
   }
   search.addEventListener('input', updateList)
   filter.addEventListener('change', updateList)
+  catFilter.addEventListener('change', updateList)
   section.append(heading, resultCount, list)
   content.append(section)
   updateList()
@@ -349,7 +388,7 @@ async function exportComplaints(button, message) {
     const pageSize = 1000
     for (let offset = 0; ; offset += pageSize) {
       const { data, error } = await supabase.from('complaints')
-        .select('id,ticket_code,category,subject,description,reporter_name,contact,status,admin_note,created_at')
+        .select('id,ticket_code,category,subject,description,is_anonymous,reporter_name,contact,is_urgent,involves_officials,theme,status,created_at')
         .order('created_at', { ascending: false }).order('id', { ascending: false })
         .range(offset, offset + pageSize - 1)
       if (error) throw error
@@ -372,74 +411,180 @@ async function exportComplaints(button, message) {
   }
 }
 
-function makeComplaintCard(item, onSaved) {
-  const article = document.createElement('article')
-  article.className = 'admin-card'
-  const meta = document.createElement('p')
-  meta.className = 'admin-card-meta'
-  meta.textContent = `${item.ticket_code} · ${categories[item.category]} · ${formatDate(item.created_at)}`
-  const badge = document.createElement('span')
-  badge.className = `admin-status admin-status--${item.status}`
-  badge.textContent = statuses[item.status] || item.status
-  const head = document.createElement('div')
-  head.className = 'admin-card-head'
-  head.append(meta, badge)
-  const title = document.createElement('h2')
-  title.textContent = item.subject
-  const description = document.createElement('p')
-  description.className = 'admin-description'
-  description.textContent = item.description
-  const reporter = document.createElement('p')
-  reporter.className = 'admin-reporter'
-  reporter.textContent = `Pelapor: ${item.reporter_name || 'Anonim'}${item.contact ? ` · Kontak: ${item.contact}` : ''}`
-  const body = document.createElement('div')
-  body.className = 'admin-card-body'
-  body.append(description, reporter)
-  const form = document.createElement('form')
-  form.className = 'admin-update'
-  const statusLabel = document.createElement('label')
-  statusLabel.textContent = 'Status'
-  const select = document.createElement('select')
-  select.name = 'status'
-  Object.entries(statuses).forEach(([value, label]) => {
-    const option = new Option(label, value, false, item.status === value)
-    select.add(option)
-  })
+const el = (tag, cls = '', text = '') => {
+  const node = document.createElement(tag)
+  if (cls) node.className = cls
+  if (text) node.textContent = text
+  return node
+}
+
+function checkbox(name, label, checked) {
+  const wrap = el('label')
+  const input = el('input')
+  input.type = 'checkbox'
+  input.name = name
+  input.checked = Boolean(checked)
+  wrap.append(input, document.createTextNode(label))
+  return [wrap, input]
+}
+
+function makeComplaintCard(item, onSaved, role) {
+  const article = el('article', 'admin-card')
+  const head = el('div', 'admin-card-head')
+  head.append(el('p', 'admin-card-meta', `${item.ticket_code} · ${categories[item.category]} · ${formatDate(item.created_at)}`))
+  const badge = el('span')
+  const flags = el('span')
+  const paint = () => {
+    badge.className = `admin-status admin-status--${item.status}`
+    badge.textContent = statuses[item.status] || item.status
+    flags.replaceChildren()
+    if (item.is_urgent) flags.append(el('span', 'flag flag--urgent', 'Mendesak'))
+    if (item.involves_officials) flags.append(el('span', 'flag', 'Menyangkut pengurus'))
+  }
+  paint()
+  head.append(badge, flags)
+  const description = el('p', 'admin-description', item.description)
+  const reporter = el('p', 'admin-reporter', `Pelapor: ${item.is_anonymous ? 'Anonim' : item.reporter_name || 'Tanpa nama'}${item.contact ? ` · Kontak: ${item.contact}` : ''}`)
+
+  const form = el('form', 'admin-update')
+  const statusLabel = el('label', '', 'Status')
+  const select = el('select')
+  Object.entries(statuses).forEach(([value, label]) => select.add(new Option(label, value, false, item.status === value)))
   statusLabel.append(select)
-  const noteLabel = document.createElement('label')
-  noteLabel.textContent = 'Catatan untuk pelapor'
-  const note = document.createElement('textarea')
-  note.name = 'note'
-  note.rows = 3
-  note.maxLength = 2000
-  note.value = item.admin_note || ''
-  noteLabel.append(note)
-  const button = document.createElement('button')
-  button.className = 'button button--dark'
-  button.type = 'submit'
-  button.textContent = 'Simpan perubahan'
-  const message = document.createElement('p')
-  message.className = 'message'
-  message.setAttribute('role', 'status')
+  const themeLabel = el('label', '', 'Tema (untuk pengelompokan rapat)')
+  const theme = el('input')
+  theme.type = 'text'
+  theme.maxLength = 60
+  theme.value = item.theme || ''
+  themeLabel.append(theme)
+  const [urgentLabel, urgent] = checkbox('is_urgent', 'Mendesak', item.is_urgent)
+  const [officialsLabel, officials] = checkbox('involves_officials', 'Menyangkut pengurus', item.involves_officials)
+  const checks = el('div', 'admin-check-row')
+  checks.append(urgentLabel, officialsLabel)
+  const save = el('button', 'button button--dark', 'Simpan perubahan')
+  save.type = 'submit'
+  const message = el('p', 'message')
   message.hidden = true
-  form.append(statusLabel, noteLabel, button, message)
+  form.append(statusLabel, themeLabel, save, checks, message)
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
-    button.disabled = true
-    const { data, error } = await supabase.rpc('update_complaint_status', { p_id: item.id, p_status: select.value, p_admin_note: note.value || null })
-    button.disabled = false
+    save.disabled = true
+    const { data, error } = await supabase.rpc('update_complaint', {
+      p_id: item.id, p_status: select.value, p_theme: theme.value || null,
+      p_is_urgent: urgent.checked, p_involves_officials: officials.checked,
+    })
+    save.disabled = false
     const saved = data?.ok && !error
     showMessage(message, error ? errorText(error) : saved ? 'Perubahan tersimpan.' : data?.error, saved ? 'success' : 'error')
     if (saved) {
-      item.status = select.value
-      item.admin_note = note.value
-      badge.className = `admin-status admin-status--${item.status}`
-      badge.textContent = statuses[item.status] || item.status
+      Object.assign(item, { status: select.value, theme: theme.value || null, is_urgent: urgent.checked, involves_officials: officials.checked })
+      paint()
       onSaved()
     }
   })
-  article.append(head, title, body, form)
+
+  const replies = el('details', 'admin-replies')
+  replies.append(el('summary', '', 'Balasan dan catatan internal'))
+  const thread = el('div')
+  const replyForm = el('form', 'reply-form')
+  const body = el('textarea')
+  body.maxLength = 2000
+  body.required = true
+  body.placeholder = 'Tulis balasan'
+  const [publicLabel, isPublic] = checkbox('is_public', 'Tampilkan ke pelapor (lewat kode tiket)', true)
+  const send = el('button', 'button button--accent', 'Kirim balasan')
+  send.type = 'submit'
+  const replyMessage = el('p', 'message')
+  replyMessage.hidden = true
+  replyForm.append(body, publicLabel, send, replyMessage)
+  replies.append(thread, replyForm)
+  const loadReplies = async () => {
+    const { data, error } = await supabase.from('complaint_replies').select('id,body,is_public,created_at').eq('complaint_id', item.id).order('created_at')
+    thread.replaceChildren()
+    if (error) return thread.append(el('p', 'message message--error', errorText(error)))
+    if (!data.length) thread.append(el('p', 'admin-reporter', 'Belum ada balasan.'))
+    data.forEach((reply) => {
+      const box = el('div', `reply${reply.is_public ? '' : ' reply--internal'}`)
+      box.append(el('small', '', `${reply.is_public ? 'Publik' : 'Internal'} · ${formatDate(reply.created_at)}`), document.createTextNode(reply.body))
+      thread.append(box)
+    })
+  }
+  let loaded = false
+  replies.addEventListener('toggle', () => { if (replies.open && !loaded) { loaded = true; loadReplies() } })
+  replyForm.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    send.disabled = true
+    const { data, error } = await supabase.rpc('add_reply', { p_complaint_id: item.id, p_body: body.value, p_is_public: isPublic.checked })
+    send.disabled = false
+    if (error || !data?.ok) return showMessage(replyMessage, data?.error || errorText(error))
+    body.value = ''
+    replyMessage.hidden = true
+    loadReplies()
+  })
+
+  article.append(head, el('h2', '', item.subject), description, reporter, form, replies)
+  if (role === 'owner') {
+    const remove = el('button', 'admin-danger', 'Hapus aduan')
+    remove.type = 'button'
+    remove.addEventListener('click', async () => {
+      if (!window.confirm('Hapus aduan ini secara permanen? Tindakan ini tidak bisa dibatalkan.')) return
+      const { data, error } = await supabase.rpc('delete_complaint', { p_id: item.id })
+      if (error || !data?.ok) return showMessage(message, data?.error || errorText(error))
+      window.location.reload()
+    })
+    article.append(remove)
+  }
   return article
+}
+
+function showTicket(node, code, category) {
+  node.className = 'message message--success ticket-box'
+  node.hidden = false
+  const code_ = el('strong', 'ticket-code', code)
+  const copy = el('button', '', 'Salin kode')
+  copy.type = 'button'
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code); copy.textContent = 'Tersalin ✓' } catch { copy.textContent = 'Salin manual' }
+  })
+  const download = el('button', '', 'Unduh .txt')
+  download.type = 'button'
+  download.addEventListener('click', () => {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([`Kode tiket Suara Informatika: ${code}
+`], { type: 'text/plain' }))
+    link.download = 'kode-tiket-suara-informatika.txt'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+  })
+  const actions = el('div', 'ticket-actions')
+  actions.append(copy, download)
+  node.replaceChildren(el('span', '', 'Aduan tersimpan. Kode tiket Anda:'), code_, actions,
+    el('span', '', 'Simpan kode ini. Kode adalah satu-satunya cara memantau aduan dan tidak bisa dipulihkan.'))
+  if (category === 'pribadi') {
+    helpResources.forEach((item) => node.append(el('span', '', `${item.name}: ${item.detail}`)))
+    node.append(el('span', '', 'Terima kasih sudah bercerita. Anda tidak sendirian.'))
+  }
+}
+
+function ensureNoindex() {
+  if (document.querySelector('meta[name="robots"]')) return
+  const meta = document.createElement('meta')
+  meta.name = 'robots'
+  meta.content = 'noindex, nofollow'
+  document.head.append(meta)
+}
+
+let idleStarted = false
+let lastActive = Date.now()
+function startIdleTimer() {
+  if (idleStarted) return
+  idleStarted = true
+  ;['click', 'keydown', 'pointerdown', 'scroll'].forEach((name) => window.addEventListener(name, () => { lastActive = Date.now() }, { passive: true }))
+  setInterval(async () => {
+    if (Date.now() - lastActive < appConfig.idleMinutes * 60_000) return
+    await supabase.auth.signOut()
+    window.location.reload()
+  }, 30_000)
 }
 
 if (window.location.pathname.replace(/\/$/, '') === adminPath) renderAdmin()

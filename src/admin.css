@@ -58,7 +58,7 @@
 
 .admin-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   margin: 16px 0 48px;
 }
@@ -129,10 +129,11 @@
   font-size: 11px;
   font-weight: 800;
 }
-.admin-status--diterima { background: #e5e5e5; color: #525252; }
-.admin-status--ditinjau { background: #ededed; color: #525252; }
-.admin-status--ditindaklanjuti { background: #e5e5e5; color: #404040; }
-.admin-status--selesai { background: #e5e5e5; color: #525252; }
+.admin-status--baru { background: #dedede; color: #262626; }
+.admin-status--menunggu_rapat { background: #ededed; color: #404040; }
+.admin-status--diproses { background: #e5e5e5; color: #303030; }
+.admin-status--dibahas { background: #d4d4d4; color: #262626; }
+.admin-status--selesai { background: #f0f0f0; color: #525252; }
 .admin-update { grid-template-columns: 190px minmax(200px, 1fr) auto; margin-top: 20px; padding-top: 20px; }
 .admin-update select, .admin-update textarea { min-height: 44px; padding: 10px 12px; }
 .admin-update .button { min-height: 44px; gap: 10px; white-space: nowrap; }
@@ -140,6 +141,7 @@
 
 @media (max-width: 1000px) {
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
+  .admin-stat:last-child { grid-column: span 2; }
   .admin-workspace-heading { align-items: start; flex-direction: column; }
   .admin-controls { width: 100%; }
   .admin-controls input { width: auto; flex: 1; min-width: 0; }
