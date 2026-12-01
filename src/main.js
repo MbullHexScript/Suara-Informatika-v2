@@ -1,3 +1,4 @@
+import { mountCrowdHero } from './hero-crowd.js'
 import { createClient } from '@supabase/supabase-js'
 import { complaintsCsv } from './csv.js'
 import './style.css'
@@ -5,6 +6,7 @@ import './admin.css'
 import './extra.css'
 import { appConfig, helpResources } from './config.js'
 
+// di renderPublic(), tepat setelah shell(`...`) selesai:
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 const adminPath = normalizeAdminPath(import.meta.env.VITE_ADMIN_PATH || '/pengelola')
@@ -54,9 +56,7 @@ function renderPublic() {
     <section class="hero" data-enter>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span>Ruang aduan Informatika</p>
           <h1>Sampaikan aduan.<br><em>Pantau tindak lanjutnya.</em></h1>
-          <p class="hero-lead">Tulis hal yang perlu diperhatikan. Setelah terkirim, Anda mendapat kode tiket untuk memeriksa status tanpa membuat akun.</p>
           <a class="button button--dark" href="#buat-aduan">Buat aduan <span aria-hidden="true">↗</span></a>
           <p class="hero-footnote">Tiga kanal: jurusan, himpunan, dan pribadi. Satu kode untuk setiap laporan.</p>
         </div>
@@ -89,6 +89,7 @@ function renderPublic() {
       <div class="wrap status-grid"><div><span class="section-number">02 / PANTAU</span><h2>Periksa status tiket</h2><p>Masukkan kode yang diterima setelah mengirim aduan. Status dan catatan pengelola akan tampil di sini.</p></div><form id="status-form" class="status-form"><label for="ticket_code">Kode tiket</label><div class="status-input-row"><input id="ticket_code" name="ticket_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SI-…" required><button class="button button--dark" type="submit">Cek status <span aria-hidden="true">↗</span></button></div><p id="status-message" class="message" role="status" aria-live="polite" hidden></p><div id="status-result" hidden></div></form></div>
     </section>
   `)
+  const stopHero = mountCrowdHero(document.querySelector('.ticket-visual'))
 
   const form = document.querySelector('#complaint-form')
   const syncForm = () => {
