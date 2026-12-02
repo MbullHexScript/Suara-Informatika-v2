@@ -258,4 +258,3 @@ function startIdleTimer() {
     window.location.reload()
   }, 30_000)
 }
-

@@ -29,4 +29,3 @@ export function showTicket(node, code, category) {
     node.append(el('span', '', 'Terima kasih sudah bercerita. Anda tidak sendirian.'))
   }
 }
-

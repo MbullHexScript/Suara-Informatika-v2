@@ -26,4 +26,3 @@ export const el = (tag, cls = '', text = '') => {
   if (text) node.textContent = text
   return node
 }
-

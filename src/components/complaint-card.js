@@ -118,4 +118,3 @@ export function makeComplaintCard(item, onSaved, role) {
   }
   return article
 }
-
