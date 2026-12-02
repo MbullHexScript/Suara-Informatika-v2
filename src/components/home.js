@@ -11,7 +11,7 @@ const faqItems = [
 ]
 
 export function homeHtml() {
-  const channel = (k, title, text, cls = '') => `<a class="channel ${cls}" href="/aduan?kanal=${k}"><h3>${title}</h3><p>${text}</p><span class="more">Buat aduan ↗</span></a>`
+  const channel = (k, title, text, cls = '') => `<a class="channel ${cls}" href="/aduan?kanal=${k}"><h3>${title}</h3><p>${text}</p><span class="more">Buat aduan →</span></a>`
   const step = (n, title, text) => `<div class="step"><b>${n}</b><h3>${title}</h3><p>${text}</p></div>`
   return `
     <div id="crowd-hero-root"></div>
@@ -48,7 +48,7 @@ export function homeHtml() {
 
     <section class="cta-band"><div class="wrap"><div class="cta-box">
       <h2>Ada yang perlu disampaikan?</h2>
-      <div class="actions"><a class="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">↗</span></a><a class="button button--ghost" href="/aduan#cek-status">Cek status</a></div>
+      <div class="actions"><a class="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">→</span></a><a class="button button--ghost" href="/aduan#cek-status">Cek status</a></div>
     </div></div></section>`
 }
 

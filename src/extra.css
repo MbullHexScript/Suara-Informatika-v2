@@ -177,3 +177,61 @@ body>#app>main{flex:1}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
 @media(max-width:480px){.crowd-hero-actions{flex-direction:column}.crowd-hero-actions .button{width:100%}.crowd-hero-visual{height:340px}}
 @media(max-width:480px){.site-header nav a:first-child{display:inline-flex}.site-header nav a,.nav-action{padding:8px 12px;font-size:13px}.brand span{display:none}}
+
+/* Ponsel: ringkas jarak agar aksi utama dan formulir segera terlihat. */
+@media(max-width:720px){
+  .site-header{position:relative;padding-top:10px}
+  .crowd-hero{min-height:0;justify-content:flex-start}
+  .crowd-hero-copy{padding-top:28px}
+  .crowd-hero-kicker{margin-bottom:16px;font-size:10px;letter-spacing:.13em}
+  .crowd-hero h1{font-size:clamp(30px,7.7vw,42px);line-height:1.12}
+  .crowd-hero h1 em{display:flex;flex-direction:column;align-items:center}
+  .crowd-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+  .crowd-hero-actions .button{min-height:52px;padding:0 12px;font-size:13px;gap:6px}
+  .crowd-hero-visual{height:clamp(260px,38svh,340px);margin-top:20px}
+  .home-section{padding-top:56px}
+  .home-head{margin-bottom:22px}
+  .home-head h2{font-size:30px}
+  .home-head p{font-size:15px;line-height:1.55}
+  .channels{gap:10px}
+  .channel{gap:7px;padding:20px;border-radius:16px}
+  .channel h3{font-size:20px}
+  .channel p{font-size:14px;line-height:1.5}
+  .channel .more{font-size:13px;margin-top:4px}
+  .steps{gap:18px}
+  .step{padding-top:14px}
+  .step b{margin-bottom:6px}
+  .privacy-band{margin-top:56px;padding:44px 0}
+  .privacy-grid{gap:26px}
+  .privacy-band li{font-size:14px}
+  [data-slot="faq"]{padding-block:56px}
+  .cta-band{padding:52px 0}
+  .cta-box{gap:18px;padding:24px;border-radius:18px}
+  .cta-box .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .cta-box .button{min-height:50px;padding:0 12px;font-size:13px;gap:6px}
+  .form-section.page-top{padding-top:28px}
+  .form-section .section-grid{gap:20px}
+  .section-intro h2{font-size:36px;line-height:1.08;margin-bottom:14px}
+  .section-intro>p{font-size:15px;line-height:1.55}
+  .section-intro .side-rule{display:none}
+  .section-intro .small-copy{max-width:none;margin:14px 0 0;padding:10px 12px;border-left:3px solid #760396;background:#ededed;font-size:12px;line-height:1.5}
+  .form-panel{padding:20px;border-radius:18px}
+  .channel-choice-ui{min-height:66px;padding:10px}
+  .form-panel .button--accent{min-height:52px;background:#171717;color:#fff}
+  .status-section{padding:42px 0 64px}
+  .status-grid{gap:18px}
+  .status-section h2{font-size:36px;line-height:1.08;margin-bottom:14px}
+  .status-section p{font-size:15px;line-height:1.55}
+  .status-form{margin-top:0;padding:20px;border-radius:18px}
+  .status-form .status-hint{font-size:12px}
+  #buat-aduan,#cek-status{scroll-margin-top:12px}
+}
+@media(max-width:480px){
+  .crowd-hero-actions{display:grid;grid-template-columns:1fr 1fr}
+  .crowd-hero-actions .button{width:100%}
+}
+@media(max-width:360px){
+  .crowd-hero h1{font-size:29px}
+  .crowd-hero-actions .button,.cta-box .button{font-size:12px}
+  .channel-choice-ui{min-height:54px}
+}

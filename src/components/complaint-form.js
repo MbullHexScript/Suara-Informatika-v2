@@ -26,7 +26,7 @@ export function complaintFormHtml() {
           <label class="check-row" for="is_anonymous"><input type="checkbox" id="is_anonymous" name="is_anonymous" checked><span><strong>Kirim secara anonim</strong><br>Nama dan kontak tidak disimpan. Anda tetap bisa memantau lewat kode tiket.</span></label><div id="identity" hidden><div class="form-pair"><div class="form-row"><label for="reporter_name">Nama <span class="optional">Opsional</span></label><input id="reporter_name" name="reporter_name" maxlength="100" autocomplete="name" placeholder="Nama Anda"></div><div class="form-row"><label for="contact">Kontak <span class="optional">Opsional</span></label><input id="contact" name="contact" maxlength="200" placeholder="Email atau nomor yang bisa dihubungi"></div></div></div><div id="extra-himpunan" hidden><label class="check-row" for="involves_officials"><input type="checkbox" id="involves_officials" name="involves_officials"><span>Aduan ini menyangkut pengurus atau orang tertentu di himpunan. Aduan akan diberi penanda khusus untuk pengelola.</span></label></div><div id="extra-pribadi" hidden><p class="notice">Ruang ini untuk didengar dan diarahkan ke bantuan yang tepat, bukan pengganti psikolog atau psikiater. Jika Anda dalam bahaya sekarang, hubungi 112 jika tersedia, 119 untuk darurat kesehatan, atau pergi ke fasilitas kesehatan terdekat.</p><label class="check-row" for="is_urgent"><input type="checkbox" id="is_urgent" name="is_urgent"><span>Saya butuh ditanggapi segera.</span></label></div>
           <div class="trap" aria-hidden="true"><label for="website">Situs web</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <p id="submit-message" class="message" role="status" aria-live="polite" hidden></p>
-          <button class="button button--accent" type="submit"><span class="button-label">Kirim aduan</span><span class="button-symbol" aria-hidden="true">↗</span></button>
+          <button class="button button--accent" type="submit"><span class="button-label">Kirim aduan</span><span class="button-symbol" aria-hidden="true">→</span></button>
           <p class="form-hint">Kode tiket muncul setelah aduan tersimpan. Simpan kode tersebut.</p>
           <div id="ticket-result" role="status" aria-live="polite" tabindex="-1" hidden></div>
         </form>
@@ -118,11 +118,11 @@ export function mountComplaintForm() {
       form.removeAttribute('aria-busy')
       button.dataset.state = sent ? 'success' : ''
       button.querySelector('.button-label').textContent = sent ? 'Terkirim' : 'Kirim aduan'
-      button.querySelector('.button-symbol').textContent = sent ? '✓' : '↗'
+      button.querySelector('.button-symbol').textContent = sent ? '✓' : '→'
       if (sent) window.setTimeout(() => {
         button.dataset.state = ''
         button.querySelector('.button-label').textContent = 'Kirim aduan'
-        button.querySelector('.button-symbol').textContent = '↗'
+        button.querySelector('.button-symbol').textContent = '→'
         button.disabled = false
       }, 1400)
       else button.disabled = false
