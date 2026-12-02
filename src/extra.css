@@ -2,7 +2,7 @@
 .check-row{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;font-size:14px;line-height:1.55;cursor:pointer}
 .check-row input{width:20px;min-height:0;height:20px;margin-top:2px;accent-color:#171717;flex:none}
 .notice{background:#f0f0f0;border-left:4px solid #171717;padding:14px 16px;border-radius:5px;font-size:14px;line-height:1.6;margin:0 0 22px}
-.ticket-box{display:grid;gap:12px}
+.ticket-box{display:grid;gap:12px;border-left:3px solid #760396;background:#f8f4fa}
 .ticket-code{font:800 19px/1.35 Arial,sans-serif;letter-spacing:.04em;overflow-wrap:anywhere}
 .ticket-actions{display:flex;gap:10px;flex-wrap:wrap}
 .ticket-actions button{border:1px solid #171717;background:#fff;border-radius:5px;padding:10px 14px;font-weight:700;color:#171717}
@@ -65,6 +65,41 @@ body>#app>main{flex:1}
 .form-panel .check-row{margin-bottom:18px}
 .form-panel textarea{height:132px;min-height:132px}
 .form-panel .form-hint{margin-top:12px}
+.channel-fieldset{min-width:0;margin:0 0 18px;padding:0;border:0}
+.channel-fieldset legend{padding:0 0 8px;font-size:14px;font-weight:700}
+.channel-fieldset legend span{color:#525252}
+.channel-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.channel-choice{position:relative;display:block;cursor:pointer}
+.channel-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.channel-choice-ui{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:82px;padding:12px;border:1px solid #d4d4d4;border-radius:9px;background:#fff;transition:border-color .18s,background .18s,box-shadow .18s,transform .18s}
+.channel-choice-ui small{color:#737373;font-size:11px;font-weight:700;letter-spacing:.12em}
+.channel-choice-ui strong{font-size:14px;line-height:1.2}
+.channel-choice-ui::after{position:absolute;top:10px;right:11px;content:'✓';color:#760396;font-size:14px;font-weight:800;opacity:0;transform:scale(.6);transition:opacity .18s,transform .18s}
+.channel-choice input:checked+.channel-choice-ui{border-color:#760396;background:#faf5fc;box-shadow:0 0 0 1px #760396}
+.channel-choice input:checked+.channel-choice-ui::after{opacity:1;transform:scale(1)}
+.channel-choice input:focus-visible+.channel-choice-ui{outline:3px solid #760396;outline-offset:3px}
+@media(max-width:360px){.channel-choices{grid-template-columns:1fr}.channel-choice-ui{min-height:54px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:10px 14px}.channel-choice-ui::after{top:17px}}
+@media(hover:hover) and (pointer:fine){.channel-choice:hover .channel-choice-ui{border-color:#737373;transform:translateY(-2px)}.channel-choice:hover input:checked+.channel-choice-ui{border-color:#760396}}
+.channel-detail{min-height:1.5em;margin:9px 0 0;color:#525252;font-size:12px;line-height:1.5}
+.field-meta{display:flex;justify-content:space-between;gap:12px;color:#737373;font-size:12px}
+.field-meta output{font-variant-numeric:tabular-nums}
+.form-panel .form-row input:focus-visible,.form-panel .form-row textarea:focus-visible,.status-form input:focus-visible{border-color:#760396;outline:2px solid #760396;outline-offset:2px}
+.form-panel .button[data-state=success]{background:#760396;color:#fff}
+.form-panel .button[data-state=loading],.status-form .button[data-state=loading]{opacity:1;cursor:progress}
+.form-panel .button:active,.status-form .button:active{transform:translateY(1px) scale(.985)}
+.form-panel .button[data-state=loading] .button-symbol,.status-form .button[data-state=loading] .button-symbol{display:none}
+.form-panel .button[data-state=loading]::after,.status-form .button[data-state=loading]::after{content:'';width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+.status-hint{margin:10px 0 0;color:#737373;font-size:12px;line-height:1.5}
+.status-form input{text-transform:uppercase}
+.status-form .status-result{border-top-color:#760396}
+@media(prefers-reduced-motion:no-preference){
+  .form-panel .button[data-state=loading]::after,.status-form .button[data-state=loading]::after{animation:button-spin .8s linear infinite}
+  .channel-choice input:checked+.channel-choice-ui{transform:translateY(-2px)}
+  #identity:not([hidden]),#extra-himpunan:not([hidden]),#extra-pribadi:not([hidden]),.ticket-box:not([hidden]),.status-result:not([hidden]){animation:form-reveal .3s cubic-bezier(.22,1,.36,1) both}
+  @keyframes button-spin{to{transform:rotate(360deg)}}
+  @keyframes form-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.channel-choice-ui,.channel-choice-ui::after{transition:none}.channel-choice:hover .channel-choice-ui{transform:none}}
 .status-section{padding:80px 0 90px}
 .form-section.page-top{padding-top:64px}
 .complaint-heading{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.22em}
