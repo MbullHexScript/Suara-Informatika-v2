@@ -16,6 +16,8 @@ FAQ beranda ada di `src/components/ui/faq.tsx`, memakai accordion Radix dari `sr
 
 Hero beranda ada di `src/components/ui/cold-email-crowd-hero.tsx` dan memakai animasi kerumunan lokal dari `src/hero-crowd.js`. Data contoh pada komponen sumber diubah menjadi simulasi kanal aduan; animasi tidak mengirim email atau mencatat data pengguna. Logo memakai `/icon-web.jpg`. Tidak ada aset gambar eksternal atau Supabase Storage tambahan. Contoh mandiri ada di `src/components/ui/cold-email-crowd-hero-demo.tsx`.
 
+Frasa “tindak lanjutnya” pada hero memakai komponen [Canvas Text Aceternity UI](https://ui.aceternity.com/registry/canvas-text-demo.json) di `src/components/ui/canvas-text.tsx`, dengan warna `#760396` dari logo. Contoh mandiri ada di `src/components/ui/canvas-text-demo.tsx`. Komponen memakai `cn` yang sudah tersedia dan tidak membutuhkan paket tambahan; saat animasi dikurangi, teks tetap tampil tanpa gerakan.
+
 Footer memakai logo `/icon-web.jpg` yang sudah ada. Tautan sosial pada contoh komponen tidak dipasang karena proyek belum memiliki alamat akun sosial resmi. Footer tidak memerlukan foto stok.
 
 ## Siapkan proyek Supabase baru

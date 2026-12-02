@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { mountCrowdHero } from "@/hero-crowd"
+import { CanvasText } from "@/components/ui/canvas-text"
+
+const PURPLE_COLORS = ["#760396", "#9b24b9", "#760396", "#b259ca", "#760396"]
 
 export type Reach = {
   tag: string
@@ -43,7 +46,7 @@ export function ColdEmailCrowdHero({ data = DEFAULT_DATA, className = "" }: Cold
           RUANG ADUAN MAHASISWA INFORMATIKA
         </motion.p>
         <motion.h1 id="crowd-hero-title" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08 }}>
-          Sampaikan aduan.<br /><em>Pantau tindak lanjutnya.</em>
+          Sampaikan aduan.<br /><em>Pantau <CanvasText text="tindak lanjutnya." className="text-[#760396]" backgroundClassName="bg-[#760396]" colors={PURPLE_COLORS} animationDuration={14} lineGap={6} curveIntensity={24} /></em>
         </motion.h1>
         <motion.p className="crowd-hero-lead" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.14 }}>
           Pilih kanal, tulis aduan tanpa akun, lalu simpan kode tiket untuk memantau tanggapan.
