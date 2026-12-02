@@ -57,10 +57,6 @@ body>#app>main{flex:1}
 #buat-aduan,#cek-status{scroll-margin-top:84px}
 
 /* ===== Beranda ===== */
-.strip{padding:56px 0 0}
-.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.strip-item{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid #e5e5e5;background:#fff;border-radius:14px;font-size:13px;color:#525252;line-height:1.5}
-.strip-item strong{font-size:15px;color:#171717}
 .home-section{padding:88px 0 0}
 .home-head{max-width:640px;margin:0 0 36px}
 .home-head h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px}
@@ -117,7 +113,7 @@ body>#app>main{flex:1}
 
 /* ===== Responsif ===== */
 @media(max-width:900px){
-  .strip-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
   .channels,.privacy-grid{grid-template-columns:1fr}
   .cta-box{flex-direction:column;align-items:flex-start}
 }
@@ -133,5 +129,5 @@ body>#app>main{flex:1}
   .home-section{padding-top:64px}
   .privacy-band{margin-top:64px}
 }
-@media(max-width:520px){.strip-grid,.steps{grid-template-columns:1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
 @media(max-width:480px){.site-header nav a:first-child{display:inline-flex}.site-header nav a,.nav-action{padding:8px 12px;font-size:13px}.brand span{display:none}}

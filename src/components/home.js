@@ -19,13 +19,6 @@ export function homeHtml() {
       </div>
     </section>
 
-    <section class="strip"><div class="wrap strip-grid">
-      <div class="strip-item"><strong>Anonim</strong>Nama dan kontak boleh tidak diisi</div>
-      <div class="strip-item"><strong>Tanpa akun</strong>Cukup simpan kode tiket</div>
-      <div class="strip-item"><strong>Terpantau</strong>Lihat status dan tanggapan</div>
-      <div class="strip-item"><strong>Terjaga</strong>Pengelola login dengan verifikasi 2 langkah</div>
-    </div></section>
-
     <section class="home-section"><div class="wrap">
       <div class="home-head"><span class="section-number">KANAL ADUAN</span><h2>Pilih tempat aduanmu</h2><p>Tiga kanal supaya aduan sampai ke pihak yang tepat dan ditangani dengan cara yang sesuai.</p></div>
       <div class="channels">
