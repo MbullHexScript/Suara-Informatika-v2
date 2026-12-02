@@ -46,7 +46,12 @@ body>#app>main{flex:1}
 
 /* ===== Halaman Buat aduan dan Cek status ===== */
 .form-section{background:#f5f5f5;padding:8px 0 90px}
-.form-panel{background:#fff}
+.form-section .section-grid{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,6vw,88px)}
+.form-panel{background:#fff;padding:30px}
+.form-panel .form-row{gap:8px;margin-bottom:18px}
+.form-panel .check-row{margin-bottom:18px}
+.form-panel textarea{height:132px;min-height:132px}
+.form-panel .form-hint{margin-top:12px}
 .status-section{padding:80px 0 90px}
 .form-section.page-top{padding-top:64px}
 #buat-aduan,#cek-status{scroll-margin-top:84px}
@@ -120,6 +125,8 @@ body>#app>main{flex:1}
   .header-inner{height:54px}
   .brand{font-size:13px}
   .brand-mark{width:34px;height:34px}
+  .form-section .section-grid{grid-template-columns:1fr;gap:28px}
+  .form-panel{padding:22px}
   .hero{padding-top:28px}
   .hero h1{font-size:clamp(30px,8.5vw,40px)}
   .ticket-visual{height:240px}
