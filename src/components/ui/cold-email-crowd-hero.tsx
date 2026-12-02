@@ -48,10 +48,7 @@ export function ColdEmailCrowdHero({ data = DEFAULT_DATA, className = "" }: Cold
         <motion.h1 id="crowd-hero-title" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08 }}>
           Sampaikan aduan.<br /><em>Pantau <CanvasText text="tindak lanjutnya." className="text-[#760396]" backgroundClassName="bg-[#760396]" colors={PURPLE_COLORS} animationDuration={14} lineGap={6} curveIntensity={24} /></em>
         </motion.h1>
-        <motion.p className="crowd-hero-lead" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.14 }}>
-          Pilih kanal, tulis aduan tanpa akun, lalu simpan kode tiket untuk memantau tanggapan.
-        </motion.p>
-        <motion.div className="crowd-hero-actions" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.2 }}>
+        <motion.div className="crowd-hero-actions" initial={entrance} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.14 }}>
           <a className="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">↗</span></a>
           <a className="button button--ghost" href="/aduan#cek-status">Cek status tiket</a>
         </motion.div>

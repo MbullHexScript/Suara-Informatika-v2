@@ -33,8 +33,7 @@ body>#app>main{flex:1}
 .crowd-hero-kicker{margin:0 0 20px;color:#525252;font-size:12px;font-weight:700;letter-spacing:.17em}
 .crowd-hero h1{margin:0;font-size:clamp(38px,5.2vw,72px);line-height:1.07;letter-spacing:-.055em;font-weight:800}
 .crowd-hero h1 em{color:#737373;font-style:normal}
-.crowd-hero-lead{max-width:610px;margin:20px auto 0;color:#525252;font-size:17px;line-height:1.6}
-.crowd-hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.crowd-hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:34px}
 .crowd-hero-visual{position:relative;flex:none;width:100%;height:clamp(270px,32vw,380px);margin-top:18px;overflow:hidden;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,#000 76%,transparent);
   -webkit-mask-composite:source-in;
@@ -121,5 +120,5 @@ body>#app>main{flex:1}
   .privacy-band{margin-top:64px}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
-@media(max-width:480px){.crowd-hero-actions{flex-direction:column}.crowd-hero-actions .button{width:100%}.crowd-hero-lead{font-size:15px}.crowd-hero-visual{height:340px}}
+@media(max-width:480px){.crowd-hero-actions{flex-direction:column}.crowd-hero-actions .button{width:100%}.crowd-hero-visual{height:340px}}
 @media(max-width:480px){.site-header nav a:first-child{display:inline-flex}.site-header nav a,.nav-action{padding:8px 12px;font-size:13px}.brand span{display:none}}
