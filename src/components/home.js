@@ -1,9 +1,18 @@
 import { mountCrowdHero } from '../hero-crowd.js'
+import { createElement } from 'react'
+import { createRoot } from 'react-dom/client'
+import Faq from './ui/faq'
+
+const faqItems = [
+  { id: 'anonim', question: 'Apakah aduan saya benar-benar anonim?', answer: 'Jika Anda memilih anonim, nama dan kontak tidak disimpan. Tulis isi aduan tanpa menyebut identitas yang tidak ingin diketahui.' },
+  { id: 'pengelola', question: 'Siapa yang membaca aduan saya?', answer: 'Pengelola dari Departemen Internal HMPS Informatika. Aduan pribadi hanya dapat dibuka oleh pengelola yang ditunjuk.' },
+  { id: 'kode', question: 'Bagaimana kalau kode tiket saya hilang?', answer: 'Kode tidak dapat dipulihkan karena aduan bisa anonim. Silakan kirim aduan baru dan simpan kodenya dengan baik.' },
+  { id: 'pengurus', question: 'Aduan yang menyangkut pengurus himpunan?', answer: 'Aduan itu ditandai dan ditangani terpisah supaya tidak diproses oleh pihak yang dilaporkan.' },
+]
 
 export function homeHtml() {
   const channel = (k, title, text, cls = '') => `<a class="channel ${cls}" href="/aduan?kanal=${k}"><h3>${title}</h3><p>${text}</p><span class="more">Buat aduan ↗</span></a>`
   const step = (n, title, text) => `<div class="step"><b>${n}</b><h3>${title}</h3><p>${text}</p></div>`
-  const faq = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
   return `
     <section class="hero" data-enter>
       <div class="wrap hero-grid">
@@ -47,15 +56,7 @@ export function homeHtml() {
       </ul>
     </div></section>
 
-    <section class="home-section"><div class="wrap">
-      <div class="home-head"><span class="section-number">FAQ</span><h2>Pertanyaan umum</h2></div>
-      <div class="faq">
-        ${faq('Apakah aduan saya benar-benar anonim?', 'Jika Anda memilih anonim, nama dan kontak tidak disimpan. Tulis isi aduan tanpa menyebut identitas yang tidak ingin diketahui.')}
-        ${faq('Siapa yang membaca aduan saya?', 'Pengelola dari Departemen Internal HMPS Informatika. Aduan pribadi hanya dapat dibuka oleh pengelola yang ditunjuk.')}
-        ${faq('Bagaimana kalau kode tiket saya hilang?', 'Kode tidak dapat dipulihkan karena aduan bisa anonim. Silakan kirim aduan baru dan simpan kodenya dengan baik.')}
-        ${faq('Aduan yang menyangkut pengurus himpunan?', 'Aduan itu ditandai dan ditangani terpisah supaya tidak diproses oleh pihak yang dilaporkan.')}
-      </div>
-    </div></section>
+    <div id="faq-root"></div>
 
     <section class="cta-band"><div class="wrap"><div class="cta-box">
       <h2>Ada yang perlu disampaikan?</h2>
@@ -65,4 +66,5 @@ export function homeHtml() {
 
 export function mountHome() {
   mountCrowdHero(document.querySelector('.ticket-visual'))
+  createRoot(document.querySelector('#faq-root')).render(createElement(Faq, { items: faqItems }))
 }

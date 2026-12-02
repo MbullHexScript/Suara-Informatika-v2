@@ -1,6 +1,24 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+@keyframes accordion-open {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-close {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+.faq-accordion-content[data-state="open"] { animation: accordion-open 200ms ease-out; }
+.faq-accordion-content[data-state="closed"] { animation: accordion-close 200ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-accordion-content[data-state] { animation: none; }
+}
 
 @theme inline {
   --color-background: #171717;

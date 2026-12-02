@@ -84,13 +84,6 @@ body>#app>main{flex:1}
 .privacy-band li{padding:0 0 14px;border-bottom:1px solid rgba(255,255,255,.16);line-height:1.6;color:#dedede}
 .privacy-band li:last-child{border-bottom:0}
 .privacy-band li strong{display:block;color:#fff}
-.faq{max-width:760px}
-.faq details{border-bottom:1px solid #e5e5e5;padding:18px 0}
-.faq summary{display:flex;justify-content:space-between;gap:16px;list-style:none;font-weight:700;cursor:pointer;font-size:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{margin:10px 0 0;color:#525252;line-height:1.7}
 .cta-band{padding:88px 0}
 .cta-box{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:40px;border-radius:24px;background:#dedede;color:#171717}
 .cta-box h2{margin:0;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em}

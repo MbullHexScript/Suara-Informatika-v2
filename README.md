@@ -12,6 +12,8 @@ SPA statis untuk mengirim aduan, memeriksa status dengan kode tiket, dan mengelo
 
 Footer baru ada di `src/components/ui/footer-section-1.tsx` dan dipasang oleh `src/components/footer.js`. Proyek memakai React untuk footer tersebut; bagian lain masih memakai modul JavaScript. Tailwind v4 ada di `src/tailwind.css` tanpa Preflight agar gaya halaman lama tidak berubah. TypeScript ada di `tsconfig.json`, dan alias `@/` mengarah ke `src/`. Folder `src/components/ui` mengikuti lokasi standar shadcn agar komponen tambahan dapat diimpor lewat `@/components/ui/...`; konfigurasi CLI ada di `components.json`. Jalankan `npm run typecheck`, `npm test`, dan `npm run build` sebelum deploy. Untuk menambah komponen shadcn lain, jalankan `npx shadcn@latest add <nama-komponen>`.
 
+FAQ beranda ada di `src/components/ui/faq.tsx`, memakai accordion Radix dari `src/components/ui/accordion.tsx`. `src/components/home.js` memasangnya dengan empat pertanyaan yang sudah ada. Contoh penggunaan mandiri ada di `src/components/ui/faq-demo.tsx`. Komponen tidak memerlukan gambar, penyedia konteks, atau layanan tambahan.
+
 Footer memakai logo `/icon-web.jpg` yang sudah ada. Tautan sosial pada contoh komponen tidak dipasang karena proyek belum memiliki alamat akun sosial resmi. Footer tidak memerlukan foto stok.
 
 ## Siapkan proyek Supabase baru
