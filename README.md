@@ -2,6 +2,14 @@
 
 SPA statis untuk mengirim aduan, memeriksa status dengan kode tiket, dan mengelola aduan. Backend hanya Supabase: Postgres, RLS, RPC, dan Auth. Tidak ada API server atau layanan pihak ketiga untuk fitur inti.
 
+## Struktur frontend
+
+- `src/main.js` memilih rute halaman dan memuat CSS.
+- `src/components/navbar.js`, `footer.js`, dan `shell.js` menyusun kerangka halaman.
+- `src/components/home.js`, `complaint-form.js`, `ticket-status.js`, dan `ticket-box.js` menangani bagian halaman publik; `src/public.js` menyatukannya.
+- `src/components/complaint-card.js` menangani satu kartu aduan; `src/admin.js` menangani login, MFA, daftar aduan, dan ekspor.
+- `src/shared.js` menyimpan klien Supabase, label, dan fungsi tampilan yang dipakai bersama. Logika validasi aduan dan kode tiket tetap di fungsi Postgres.
+
 ## Siapkan proyek Supabase baru
 
 1. Buat proyek di Supabase.
