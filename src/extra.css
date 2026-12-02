@@ -20,12 +20,28 @@ body>#app>main{flex:1}
 .header-inner{height:60px;padding:0 8px 0 10px;border:1px solid rgba(23,23,23,.08);border-radius:999px;background:rgba(245,245,245,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px -20px rgba(23,23,23,.4)}
 .brand{gap:10px;font-size:15px;letter-spacing:-.02em}
 .brand-mark{width:38px;height:38px;border-radius:11px}
-.site-header nav{gap:4px}
-.site-header nav a,.nav-action{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.site-header nav{position:relative;isolation:isolate;gap:4px}
+.site-header nav .nav-indicator{position:absolute;z-index:0;top:0;left:0;width:var(--indicator-width,0px);height:var(--indicator-height,100%);transform:translateX(var(--indicator-x,0px));border-radius:999px;background:#171717;opacity:0;pointer-events:none}
+.site-header nav.has-indicator .nav-indicator{opacity:1}
+.site-header nav.nav-ready .nav-indicator{transition:transform .3s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1),opacity .2s}
+.site-header nav a,.nav-action{position:relative;z-index:1;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;transition:background .2s,color .2s,transform .2s}
 .site-header nav a:after,.nav-action:after{display:none}
-.site-header nav a:hover,.nav-action:hover{background:#e5e5e5}
-.site-header nav a[aria-current=page]{background:#171717;color:#fff}
-.site-header nav a[aria-current=page]:hover{background:#303030}
+.site-header nav a:not([aria-current=page]):hover,.nav-action:hover{background:#e5e5e5;transform:translateY(-1px)}
+.site-header nav a[aria-current=page]{color:#fff}
+.site-header nav a[aria-current=page]:hover{color:#fff}
+
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  #main{view-transition-name:page-content}
+  .nav-indicator{view-transition-name:nav-indicator}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  ::view-transition-old(page-content){animation:.18s ease-in both page-leave}
+  ::view-transition-new(page-content){animation:.32s cubic-bezier(.22,1,.36,1) both page-enter}
+  ::view-transition-group(nav-indicator){animation-duration:.3s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  @keyframes page-leave{to{opacity:0;transform:translateX(-18px)}}
+  @keyframes page-enter{from{opacity:0;transform:translateX(18px)}}
+}
+@media (prefers-reduced-motion: reduce){.site-header nav .nav-indicator{transition:none}}
 
 /* ===== Hero beranda ===== */
 .crowd-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 72px);overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#e5e5e5 0%,#f5f5f5 60%);text-align:center}
