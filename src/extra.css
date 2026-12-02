@@ -69,7 +69,7 @@ body>#app>main{flex:1}
 .form-section.page-top{padding-top:64px}
 .complaint-heading{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.22em}
 #rotating-complaint-text{display:inline-flex;min-width:0}
-.complaint-rotating-text{line-height:inherit}
+.complaint-rotating-text{line-height:inherit;color:#760396}
 @media(max-width:480px){.complaint-heading{flex-direction:column;gap:0}}
 #buat-aduan,#cek-status{scroll-margin-top:84px}
 

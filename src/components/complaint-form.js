@@ -35,8 +35,6 @@ export function mountComplaintForm() {
     texts: ['aduan', 'keluhan', 'saran', 'cerita'],
     effect: 'slide',
     direction: 'up',
-    highlight: true,
-    highlightColor: '#760396',
     splitBy: 'words',
     rotationInterval: 2800,
     auto: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
