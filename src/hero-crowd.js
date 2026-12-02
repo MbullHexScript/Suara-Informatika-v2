@@ -1,10 +1,4 @@
 // Hero "mahasiswa mengadu" untuk Suara Informatika. Vanilla JS, tanpa dependensi.
-const DATA = [
-  { tag: 'Jurusan', k: 'a', text: 'Jadwal kuliah bentrok lagi', rtag: 'Diproses', rk: 'a', reply: 'Kami teruskan ke pihak jurusan' },
-  { tag: 'Himpunan', k: 'b', text: 'Info kegiatan telat diumumkan', rtag: 'Dibahas', rk: 'b', reply: 'Masuk agenda rapat himpunan' },
-  { tag: 'Pribadi', k: 'c', text: 'Lagi butuh teman cerita', rtag: 'Didengar', rk: 'c', reply: 'Kamu tidak sendirian' },
-  { tag: 'Jurusan', k: 'a', text: 'AC ruang lab sering mati', rtag: 'Selesai', rk: 'b', reply: 'Perbaikan sudah dijadwalkan' },
-]
 const SHIRTS = ['#171717', '#303030', '#525252', '#dedede', '#ffffff', '#b3b3b3']
 const HAIRS = ['#171717', '#303030', '#404040', '#525252']
 const INK = '#171717'
@@ -24,7 +18,8 @@ const CSS = `
 .chv .tb{position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border-radius:12px;background:#fff;border:1px solid rgba(23,23,23,.08);box-shadow:0 16px 34px -14px rgba(23,23,23,.45);font:600 12.5px Arial,sans-serif;color:#171717;white-space:nowrap;transform:scale(0);transform-origin:50% 100%}
 .chv .tb::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:#fff;border-right:1px solid rgba(23,23,23,.08);border-bottom:1px solid rgba(23,23,23,.08);transform:rotate(45deg)}
 .chv .tg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11.5px;font-weight:700}
-.chv .tg.a{background:#e5e5e5;color:#171717}.chv .tg.b{background:#dedede;color:#171717}.chv .tg.c{background:#171717;color:#fff}`
+.chv .tg.a{background:#e5e5e5;color:#171717}.chv .tg.b{background:#dedede;color:#171717}.chv .tg.c{background:#171717;color:#fff}
+@media(max-width:520px){.chv .cen{max-width:190px}.chv .tb{height:auto;min-height:34px;max-width:190px;padding-block:6px;line-height:1.25;white-space:normal}}`
 
 let injected = false
 function injectCss() {
@@ -54,7 +49,7 @@ function peep(shirt, hair, style) {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
-export function mountCrowdHero(host, { data = DATA, logo = '/icon-web.jpg' } = {}) {
+export function mountCrowdHero(host, { data, logo = '/icon-web.jpg' }) {
   injectCss()
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const root = document.createElement('div')

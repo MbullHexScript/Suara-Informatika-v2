@@ -1,7 +1,7 @@
-import { mountCrowdHero } from '../hero-crowd.js'
 import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import Faq from './ui/faq'
+import ColdEmailCrowdHero from './ui/cold-email-crowd-hero'
 
 const faqItems = [
   { id: 'anonim', question: 'Apakah aduan saya benar-benar anonim?', answer: 'Jika Anda memilih anonim, nama dan kontak tidak disimpan. Tulis isi aduan tanpa menyebut identitas yang tidak ingin diketahui.' },
@@ -14,19 +14,7 @@ export function homeHtml() {
   const channel = (k, title, text, cls = '') => `<a class="channel ${cls}" href="/aduan?kanal=${k}"><h3>${title}</h3><p>${text}</p><span class="more">Buat aduan ↗</span></a>`
   const step = (n, title, text) => `<div class="step"><b>${n}</b><h3>${title}</h3><p>${text}</p></div>`
   return `
-    <section class="hero" data-enter>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Sampaikan aduan.<br><em>Pantau tindak lanjutnya.</em></h1>
-          <div class="hero-ctas">
-            <a class="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">↗</span></a>
-            <a class="button button--ghost" href="/aduan#cek-status">Cek status tiket</a>
-          </div>
-          <p class="hero-footnote">Ruang aduan mahasiswa Informatika. Anonim, tanpa akun, dengan satu kode untuk setiap laporan.</p>
-        </div>
-        <div class="ticket-visual" aria-hidden="true"></div>
-      </div>
-    </section>
+    <div id="crowd-hero-root"></div>
 
     <section class="home-section"><div class="wrap">
       <div class="home-head"><span class="section-number">KANAL ADUAN</span><h2>Pilih tempat aduanmu</h2><p>Tiga kanal supaya aduan sampai ke pihak yang tepat dan ditangani dengan cara yang sesuai.</p></div>
@@ -65,6 +53,6 @@ export function homeHtml() {
 }
 
 export function mountHome() {
-  mountCrowdHero(document.querySelector('.ticket-visual'))
+  createRoot(document.querySelector('#crowd-hero-root')).render(createElement(ColdEmailCrowdHero))
   createRoot(document.querySelector('#faq-root')).render(createElement(Faq, { items: faqItems }))
 }

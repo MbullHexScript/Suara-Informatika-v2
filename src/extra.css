@@ -27,17 +27,15 @@ body>#app>main{flex:1}
 .site-header nav a[aria-current=page]{background:#171717;color:#fff}
 .site-header nav a[aria-current=page]:hover{background:#303030}
 
-/* ===== Hero: tengah, ringkas, kerumunan tanpa card ===== */
-.hero{min-height:0;display:block;padding:36px 0 0;text-align:center;background:none;overflow-x:clip}
-.hero-grid{display:block}
-.hero-copy{max-width:900px;margin-inline:auto}
-.hero h1{font-size:clamp(34px,4.2vw,56px);line-height:1.1;letter-spacing:-.05em;margin-bottom:22px}
-.hero-ctas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.hero-footnote{margin-top:16px}
-.ticket-visual{
-  position:relative;width:100vw;margin:12px 0 0 calc(50% - 50vw);
-  height:clamp(240px,26vw,300px);min-height:0;padding:0;
-  background:none;box-shadow:none;border-radius:0;overflow:hidden;
+/* ===== Hero beranda ===== */
+.crowd-hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 72px);overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#e5e5e5 0%,#f5f5f5 60%);text-align:center}
+.crowd-hero-copy{position:relative;z-index:2;padding-top:clamp(42px,7vh,84px)}
+.crowd-hero-kicker{margin:0 0 20px;color:#525252;font-size:12px;font-weight:700;letter-spacing:.17em}
+.crowd-hero h1{margin:0;font-size:clamp(38px,5.2vw,72px);line-height:1.07;letter-spacing:-.055em;font-weight:800}
+.crowd-hero h1 em{color:#737373;font-style:normal}
+.crowd-hero-lead{max-width:610px;margin:20px auto 0;color:#525252;font-size:17px;line-height:1.6}
+.crowd-hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.crowd-hero-visual{position:relative;flex:none;width:100%;height:clamp(270px,32vw,380px);margin-top:18px;overflow:hidden;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,#000 76%,transparent);
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,#000 76%,transparent);
@@ -116,11 +114,12 @@ body>#app>main{flex:1}
   .brand-mark{width:34px;height:34px}
   .form-section .section-grid{grid-template-columns:1fr;gap:28px}
   .form-panel{padding:22px}
-  .hero{padding-top:28px}
-  .hero h1{font-size:clamp(30px,8.5vw,40px)}
-  .ticket-visual{height:240px}
+  .crowd-hero-copy{padding-top:36px}
+  .crowd-hero h1{font-size:clamp(34px,8.5vw,48px)}
+  .crowd-hero-visual{height:280px}
   .home-section{padding-top:64px}
   .privacy-band{margin-top:64px}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
+@media(max-width:480px){.crowd-hero-actions{flex-direction:column}.crowd-hero-actions .button{width:100%}.crowd-hero-lead{font-size:15px}.crowd-hero-visual{height:340px}}
 @media(max-width:480px){.site-header nav a:first-child{display:inline-flex}.site-header nav a,.nav-action{padding:8px 12px;font-size:13px}.brand span{display:none}}

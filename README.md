@@ -14,6 +14,8 @@ Footer baru ada di `src/components/ui/footer-section-1.tsx` dan dipasang oleh `s
 
 FAQ beranda ada di `src/components/ui/faq.tsx`, memakai accordion Radix dari `src/components/ui/accordion.tsx`. `src/components/home.js` memasangnya dengan empat pertanyaan yang sudah ada. Contoh penggunaan mandiri ada di `src/components/ui/faq-demo.tsx`. Komponen tidak memerlukan gambar, penyedia konteks, atau layanan tambahan.
 
+Hero beranda ada di `src/components/ui/cold-email-crowd-hero.tsx` dan memakai animasi kerumunan lokal dari `src/hero-crowd.js`. Data contoh pada komponen sumber diubah menjadi simulasi kanal aduan; animasi tidak mengirim email atau mencatat data pengguna. Logo memakai `/icon-web.jpg`. Tidak ada aset gambar eksternal atau Supabase Storage tambahan. Contoh mandiri ada di `src/components/ui/cold-email-crowd-hero-demo.tsx`.
+
 Footer memakai logo `/icon-web.jpg` yang sudah ada. Tautan sosial pada contoh komponen tidak dipasang karena proyek belum memiliki alamat akun sosial resmi. Footer tidak memerlukan foto stok.
 
 ## Siapkan proyek Supabase baru
