@@ -36,8 +36,8 @@ function shell(content, isAdmin = false) {
       <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="Suara Informatika, beranda"><img class="brand-mark" src="/icon-web.jpg" alt="" width="44" height="44"><span>Suara Informatika</span></a>
         <nav aria-label="Navigasi utama">
-          <a href="/#buat-aduan">Buat aduan</a>
-          <a href="/#cek-status">Cek status</a>
+          <a href="/">Home</a>
+          <a href="/aduan">Buat aduan</a>
           ${isAdmin ? '<button id="sign-out" class="nav-action" type="button">Keluar</button>' : ''}
         </nav>
       </div>
@@ -45,31 +45,90 @@ function shell(content, isAdmin = false) {
     <main id="main">${content}</main>
     <footer class="site-footer"><div class="wrap footer-inner"><span>Suara Informatika</span><span>Simpan kode tiket untuk memeriksa perkembangan aduan.</span></div></footer>
   `
+  document.querySelectorAll('.site-header nav a').forEach((a) => {
+    if (a.getAttribute('href') === (window.location.pathname.replace(/\/$/, '') || '/')) a.setAttribute('aria-current', 'page')
+  })
   document.querySelector('#sign-out')?.addEventListener('click', async () => {
     await supabase.auth.signOut()
     window.location.reload()
   })
 }
 
-function renderPublic() {
-  shell(`
+function homeHtml() {
+  const channel = (k, title, text, cls = '') => `<a class="channel ${cls}" href="/aduan?kanal=${k}"><h3>${title}</h3><p>${text}</p><span class="more">Buat aduan ↗</span></a>`
+  const step = (n, title, text) => `<div class="step"><b>${n}</b><h3>${title}</h3><p>${text}</p></div>`
+  const faq = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
+  return `
     <section class="hero" data-enter>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Sampaikan aduan.<br><em>Pantau tindak lanjutnya.</em></h1>
-          <a class="button button--dark" href="#buat-aduan">Buat aduan <span aria-hidden="true">↗</span></a>
-          <p class="hero-footnote">Tiga kanal: jurusan, himpunan, dan pribadi. Satu kode untuk setiap laporan.</p>
+          <div class="hero-ctas">
+            <a class="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">↗</span></a>
+            <a class="button button--ghost" href="/aduan#cek-status">Cek status tiket</a>
+          </div>
+          <p class="hero-footnote">Ruang aduan mahasiswa Informatika. Anonim, tanpa akun, dengan satu kode untuk setiap laporan.</p>
         </div>
-        <div class="ticket-visual" aria-hidden="true">
-          <div class="visual-top"><span>SUARA / INFORMATIKA</span><span>01 — 03</span></div>
-          <div class="visual-middle"><span class="visual-symbol">“</span><span class="visual-lines"><i></i><i></i><i></i></span></div>
-          <div class="visual-bottom"><span>ADUAN DITERIMA</span><strong>SI-••••••••</strong></div>
-          <div class="visual-orbit"></div>
-        </div>
+        <div class="ticket-visual" aria-hidden="true"></div>
       </div>
     </section>
 
-    <section id="buat-aduan" class="form-section">
+    <section class="strip"><div class="wrap strip-grid">
+      <div class="strip-item"><strong>Anonim</strong>Nama dan kontak boleh tidak diisi</div>
+      <div class="strip-item"><strong>Tanpa akun</strong>Cukup simpan kode tiket</div>
+      <div class="strip-item"><strong>Terpantau</strong>Lihat status dan tanggapan</div>
+      <div class="strip-item"><strong>Terjaga</strong>Pengelola login dengan verifikasi 2 langkah</div>
+    </div></section>
+
+    <section class="home-section"><div class="wrap">
+      <div class="home-head"><span class="section-number">KANAL ADUAN</span><h2>Pilih tempat aduanmu</h2><p>Tiga kanal supaya aduan sampai ke pihak yang tepat dan ditangani dengan cara yang sesuai.</p></div>
+      <div class="channels">
+        ${channel('jurusan', 'Jurusan', 'Akademik, fasilitas, jadwal, layanan dosen dan administrasi jurusan.')}
+        ${channel('himpunan', 'Himpunan', 'Kegiatan, kinerja pengurus, komunikasi, dan keuangan himpunan.')}
+        ${channel('pribadi', 'Pribadi · Mental Health', 'Ruang untuk bercerita dan didengar. Bukan pengganti psikolog atau psikiater, tapi kami bantu arahkan ke bantuan yang tepat.', 'channel--soft')}
+      </div>
+    </div></section>
+
+    <section class="home-section"><div class="wrap">
+      <div class="home-head"><span class="section-number">ALUR</span><h2>Cara kerjanya</h2></div>
+      <div class="steps">
+        ${step('01', 'Tulis aduan', 'Pilih kanal, jelaskan kejadiannya, dan tentukan mau anonim atau tidak.')}
+        ${step('02', 'Simpan kode tiket', 'Kode muncul sekali setelah terkirim. Itu satu-satunya kunci untuk memantau.')}
+        ${step('03', 'Ditinjau pengelola', 'Aduan dibaca, dikelompokkan, dan dibawa ke pihak terkait atau rapat himpunan.')}
+        ${step('04', 'Pantau status', 'Masukkan kode di halaman Cek status untuk melihat perkembangan dan tanggapan.')}
+      </div>
+    </div></section>
+
+    <section class="privacy-band"><div class="wrap privacy-grid">
+      <div><span class="section-number">PRIVASI</span><h2>Aduanmu dijaga, bukan dipamerkan.</h2></div>
+      <ul>
+        <li><strong>Tanpa pelacakan di database</strong>Aplikasi tidak menyimpan alamat IP atau data perangkat pelapor.</li>
+        <li><strong>Akses terbatas</strong>Hanya pengelola terdaftar yang bisa membuka aduan, dan aduan pribadi hanya untuk pengelola yang ditunjuk.</li>
+        <li><strong>Pengelola terverifikasi</strong>Halaman pengelola dilindungi login dengan verifikasi dua langkah.</li>
+      </ul>
+    </div></section>
+
+    <section class="home-section"><div class="wrap">
+      <div class="home-head"><span class="section-number">FAQ</span><h2>Pertanyaan umum</h2></div>
+      <div class="faq">
+        ${faq('Apakah aduan saya benar-benar anonim?', 'Jika Anda memilih anonim, nama dan kontak tidak disimpan. Tulis isi aduan tanpa menyebut identitas yang tidak ingin diketahui.')}
+        ${faq('Siapa yang membaca aduan saya?', 'Pengelola dari Departemen Internal HMPS Informatika. Aduan pribadi hanya dapat dibuka oleh pengelola yang ditunjuk.')}
+        ${faq('Bagaimana kalau kode tiket saya hilang?', 'Kode tidak dapat dipulihkan karena aduan bisa anonim. Silakan kirim aduan baru dan simpan kodenya dengan baik.')}
+        ${faq('Aduan yang menyangkut pengurus himpunan?', 'Aduan itu ditandai dan ditangani terpisah supaya tidak diproses oleh pihak yang dilaporkan.')}
+      </div>
+    </div></section>
+
+    <section class="cta-band"><div class="wrap"><div class="cta-box">
+      <h2>Ada yang perlu disampaikan?</h2>
+      <div class="actions"><a class="button button--dark" href="/aduan">Buat aduan <span aria-hidden="true">↗</span></a><a class="button button--ghost" href="/aduan#cek-status">Cek status</a></div>
+    </div></div></section>`
+}
+
+function renderPublic(page = 'home') {
+  shell(`
+    ${page === 'home' ? homeHtml() : ''}
+
+    ${page === 'aduan' ? `<section id="buat-aduan" class="form-section page-top">
       <div class="wrap section-grid">
         <div class="section-intro"><span class="section-number">01 / KIRIM</span><h2>Buat aduan</h2><p>Jelaskan kejadian dengan cukup rinci agar pengelola dapat menindaklanjuti. Anda bisa mengirim secara anonim.</p><div class="side-rule"></div><p class="small-copy">Jangan masukkan kata sandi atau data pribadi orang lain dalam isi aduan.</p></div>
         <form id="complaint-form" class="form-panel" novalidate>
@@ -83,13 +142,14 @@ function renderPublic() {
           <p class="form-hint">Kode tiket muncul setelah aduan tersimpan. Simpan kode tersebut.</p>
         </form>
       </div>
-    </section>
+    </section>` : ''}
 
-    <section id="cek-status" class="status-section">
+    ${page === 'aduan' ? `<section id="cek-status" class="status-section">
       <div class="wrap status-grid"><div><span class="section-number">02 / PANTAU</span><h2>Periksa status tiket</h2><p>Masukkan kode yang diterima setelah mengirim aduan. Status dan catatan pengelola akan tampil di sini.</p></div><form id="status-form" class="status-form"><label for="ticket_code">Kode tiket</label><div class="status-input-row"><input id="ticket_code" name="ticket_code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SI-…" required><button class="button button--dark" type="submit">Cek status <span aria-hidden="true">↗</span></button></div><p id="status-message" class="message" role="status" aria-live="polite" hidden></p><div id="status-result" hidden></div></form></div>
-    </section>
+    </section>` : ''}
   `)
-  const stopHero = mountCrowdHero(document.querySelector('.ticket-visual'))
+  if (page === 'home') mountCrowdHero(document.querySelector('.ticket-visual'))
+  if (page === 'aduan') {
 
   const form = document.querySelector('#complaint-form')
   const syncForm = () => {
@@ -104,6 +164,8 @@ function renderPublic() {
   }
   form.elements.category.addEventListener('change', syncForm)
   form.elements.is_anonymous.addEventListener('change', syncForm)
+  const preset = new URLSearchParams(window.location.search).get('kanal')
+  if (['jurusan', 'himpunan', 'pribadi'].includes(preset)) { form.elements.category.value = preset; syncForm() }
   let openedAt = Date.now()
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
@@ -130,12 +192,13 @@ function renderPublic() {
     button.disabled = false
     if (error || !data?.ok) return showMessage(message, data?.error || errorText(error))
     showTicket(message, data.ticket_code, category)
-    document.querySelector('#ticket_code').value = data.ticket_code
     form.reset()
     syncForm()
     openedAt = Date.now()
   })
+  }
 
+  if (page === 'aduan') {
   document.querySelector('#status-form').addEventListener('submit', async (event) => {
     event.preventDefault()
     const form = event.currentTarget
@@ -172,6 +235,7 @@ function renderPublic() {
     }
     result.hidden = false
   })
+  }
 }
 
 function formatDate(value) {
@@ -588,5 +652,11 @@ function startIdleTimer() {
   }, 30_000)
 }
 
-if (window.location.pathname.replace(/\/$/, '') === adminPath) renderAdmin()
-else renderPublic()
+const path = window.location.pathname.replace(/\/$/, '') || '/'
+if (path === adminPath) renderAdmin()
+else {
+  if (path === '/buat-aduan' || path === '/cek-status') window.history.replaceState(null, '', path === '/cek-status' ? '/aduan#cek-status' : '/aduan')
+  renderPublic(['/aduan', '/buat-aduan', '/cek-status'].includes(path) ? 'aduan' : 'home')
+  const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
+  if (target) requestAnimationFrame(() => target.scrollIntoView())
+}

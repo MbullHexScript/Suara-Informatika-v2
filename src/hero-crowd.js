@@ -5,15 +5,15 @@ const DATA = [
   { tag: 'Pribadi', k: 'c', text: 'Lagi butuh teman cerita', rtag: 'Didengar', rk: 'c', reply: 'Kamu tidak sendirian' },
   { tag: 'Jurusan', k: 'a', text: 'AC ruang lab sering mati', rtag: 'Selesai', rk: 'b', reply: 'Perbaikan sudah dijadwalkan' },
 ]
-const SHIRTS = ['#171717', '#20372d', '#525252', '#d7e674', '#ffffff', '#b3b3b3']
-const HAIRS = ['#171717', '#303030', '#20372d', '#525252']
-const GREEN = '#20372d'
-const LIME = '#d7e674'
+const SHIRTS = ['#171717', '#303030', '#525252', '#dedede', '#ffffff', '#b3b3b3']
+const HAIRS = ['#171717', '#303030', '#404040', '#525252']
+const INK = '#171717'
+const HIGHLIGHT = '#dedede'
 
 const CSS = `
 .chv{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .chv canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.chv .bc{position:absolute;z-index:4;left:50%;top:22px;width:54px;height:54px;margin-left:-27px;border-radius:15px;overflow:hidden;background:#20372d;box-shadow:0 0 0 5px rgba(255,255,255,.75),0 14px 28px -10px rgba(32,55,45,.65)}
+.chv .bc{position:absolute;z-index:4;left:50%;top:22px;width:54px;height:54px;margin-left:-27px;border-radius:15px;overflow:hidden;background:#171717;box-shadow:0 0 0 5px rgba(255,255,255,.75),0 14px 28px -10px rgba(23,23,23,.65)}
 .chv .bc img{display:block;width:100%;height:100%;object-fit:cover}
 .chv .crowd{position:absolute;left:0;right:0;bottom:0;height:60%}
 .chv .pw{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 90%}
@@ -24,7 +24,7 @@ const CSS = `
 .chv .tb{position:relative;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;border-radius:12px;background:#fff;border:1px solid rgba(23,23,23,.08);box-shadow:0 16px 34px -14px rgba(23,23,23,.45);font:600 12.5px Arial,sans-serif;color:#171717;white-space:nowrap;transform:scale(0);transform-origin:50% 100%}
 .chv .tb::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-5px;background:#fff;border-right:1px solid rgba(23,23,23,.08);border-bottom:1px solid rgba(23,23,23,.08);transform:rotate(45deg)}
 .chv .tg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:11.5px;font-weight:700}
-.chv .tg.a{background:#e8efe0;color:#20372d}.chv .tg.b{background:#d7e674;color:#20372d}.chv .tg.c{background:#20372d;color:#d7e674}`
+.chv .tg.a{background:#e5e5e5;color:#171717}.chv .tg.b{background:#dedede;color:#171717}.chv .tg.c{background:#171717;color:#fff}`
 
 let injected = false
 function injectCss() {
@@ -124,8 +124,8 @@ export function mountCrowdHero(host, { data = DATA, logo = '/icon-web.jpg' } = {
   }
 
   const envelope = (x, y, rot) => {
-    g.save(); g.translate(x, y); g.rotate(rot); g.shadowColor = 'rgba(32,55,45,.5)'; g.shadowBlur = 12
-    g.fillStyle = '#fff'; g.strokeStyle = GREEN; g.lineWidth = 2; g.lineJoin = 'round'
+    g.save(); g.translate(x, y); g.rotate(rot); g.shadowColor = 'rgba(23,23,23,.5)'; g.shadowBlur = 12
+    g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 2; g.lineJoin = 'round'
     g.beginPath(); g.roundRect(-14, -10, 28, 20, 4); g.fill(); g.shadowBlur = 0; g.stroke()
     g.beginPath(); g.moveTo(-11, -7); g.lineTo(0, 2); g.lineTo(11, -7); g.stroke(); g.restore()
   }
@@ -134,18 +134,18 @@ export function mountCrowdHero(host, { data = DATA, logo = '/icon-web.jpg' } = {
     const cx = (hx + bx) / 2 + (hx - bx) * 0.3, cy = (hy + by) / 2 - 50
     const B = (u) => { const v = 1 - u; return [v * v * hx + 2 * v * u * cx + u * u * bx, v * v * hy + 2 * v * u * cy + u * u * by] }
     const seg = (u0, u1, n) => { g.beginPath(); for (let i = 0; i <= n; i++) { const q = B(u0 + ((u1 - u0) * i) / n); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]) } g.stroke() }
-    g.lineCap = 'round'; g.strokeStyle = GREEN
+    g.lineCap = 'round'; g.strokeStyle = INK
     if (a < 1.6) { const R = p.w * 0.36, k = Math.min(1, a / 0.5); g.save(); g.translate(hx, hy); g.rotate(now * 1.2); g.globalAlpha = 0.9 * k; g.lineWidth = 2; g.setLineDash([R * 0.5, R * 0.28]); g.beginPath(); g.arc(0, 0, R * (1.8 - 0.8 * k), 0, 6.2832); g.stroke(); g.restore() }
     if (a > 0.9 && a < 4.2) { g.save(); g.lineWidth = 1.2; g.globalAlpha = 0.5; g.setLineDash([3, 6]); g.lineDashOffset = -now * 24; seg(0, 1, 28); g.restore() }
     if (a >= 1.6 && a < 2.4) {
-      const u = ease((a - 1.6) / 0.8); g.save(); g.shadowColor = 'rgba(215,230,116,.9)'; g.shadowBlur = 12
+      const u = ease((a - 1.6) / 0.8); g.save(); g.shadowColor = 'rgba(222,222,222,.9)'; g.shadowBlur = 12
       for (let i = 0; i < 12; i++) { const u1 = u - (0.4 * i) / 12, u0 = u - (0.4 * (i + 1)) / 12; if (u1 <= 0) break; const f = 1 - i / 12; g.globalAlpha = f * 0.9; g.lineWidth = 5 * f + 1; seg(Math.max(0, u0), u1, 3) }
       g.restore(); const q = B(u), q2 = B(Math.min(1, u + 0.02)); envelope(q[0], q[1], Math.atan2(q2[1] - q[1], q2[0] - q[0]) * 0.4)
     }
     if (a >= 2.4 && a < 3.0) { const k = (a - 2.4) / 0.6; g.save(); g.globalAlpha = 1 - k; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, by, 30 + k * 26, 0, 6.2832); g.stroke(); g.restore() }
     if (a >= 3.3 && a < 4.0) {
-      const u = 1 - ease((a - 3.3) / 0.7), q = B(u); g.save(); g.shadowColor = 'rgba(32,55,45,.6)'; g.shadowBlur = 10
-      g.fillStyle = LIME; g.strokeStyle = GREEN; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], 6, 0, 6.2832); g.fill(); g.stroke(); g.restore()
+      const u = 1 - ease((a - 3.3) / 0.7), q = B(u); g.save(); g.shadowColor = 'rgba(23,23,23,.6)'; g.shadowBlur = 10
+      g.fillStyle = HIGHLIGHT; g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], 6, 0, 6.2832); g.fill(); g.stroke(); g.restore()
     }
   }
 
@@ -165,7 +165,7 @@ export function mountCrowdHero(host, { data = DATA, logo = '/icon-web.jpg' } = {
       const a = now - s.t0, p = s.p, d = s.d
       if (s.st < 1 && a >= 0.3) { s.st = 1; fill(s.box, d.tag, d.k, d.text); pop(s.box, true) }
       if (s.st < 2 && a >= 2.4) { s.st = 2; bump() }
-      if (s.st < 3 && a >= 3.0) { s.st = 3; p.state = 'read'; p.img.style.filter = 'drop-shadow(0 0 12px rgba(215,230,116,.95))'; hop(p); flip(s, d) }
+      if (s.st < 3 && a >= 3.0) { s.st = 3; p.state = 'read'; p.img.style.filter = 'drop-shadow(0 0 12px rgba(222,222,222,.95))'; hop(p); flip(s, d) }
       if (s.st < 4 && a >= 5.2) { s.st = 4; pop(s.box, false); p.state = 'walk'; p.el.style.zIndex = String((p.d * 100) | 0); p.img.style.transform = `scaleX(${p.dir})`; p.img.style.filter = fade(p) }
       if (a >= 5.6) { s.p = null; s.tip.style.transform = 'translate(-999px,-999px)'; continue }
       const [hx, hy] = head(p), tx = Math.min(W - 110, Math.max(110, hx))
