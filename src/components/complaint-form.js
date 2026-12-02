@@ -1,10 +1,20 @@
 import { supabase, showMessage, errorText } from '../shared.js'
 import { showTicket } from './ticket-box.js'
+import { createElement } from 'react'
+import { createRoot } from 'react-dom/client'
+import RotatingText from './ui/rotating-text'
+
+let headingRoot
+
+export function unmountComplaintHeading() {
+  headingRoot?.unmount()
+  headingRoot = null
+}
 
 export function complaintFormHtml() {
   return `<section id="buat-aduan" class="form-section page-top">
       <div class="wrap section-grid">
-        <div class="section-intro"><span class="section-number">01 / KIRIM</span><h2>Buat aduan</h2><p>Jelaskan kejadian dengan cukup rinci agar pengelola dapat menindaklanjuti. Anda bisa mengirim secara anonim.</p><div class="side-rule"></div><p class="small-copy">Jangan masukkan kata sandi atau data pribadi orang lain dalam isi aduan.</p></div>
+        <div class="section-intro"><span class="section-number"></span><h2 class="complaint-heading">Sampaikan <span id="rotating-complaint-text">aduan</span></h2><p>Jelaskan kejadian dengan cukup rinci agar pengelola dapat menindaklanjuti. Anda bisa mengirim secara anonim.</p><div class="side-rule"></div><p class="small-copy">Jangan masukkan kata sandi atau data pribadi orang lain dalam isi aduan.</p></div>
         <form id="complaint-form" class="form-panel" novalidate>
           <div class="form-row"><label for="category">Kategori <span aria-hidden="true">*</span></label><select id="category" name="category" required><option value="">Pilih kanal aduan</option><option value="jurusan">Jurusan (akademik, fasilitas, dosen)</option><option value="himpunan">Himpunan (kegiatan, pengurus, keuangan)</option><option value="pribadi">Pribadi (mental health)</option></select></div>
           <div class="form-row"><label for="subject">Judul aduan <span id="subject-required" aria-hidden="true">*</span></label><input id="subject" name="subject" minlength="5" maxlength="120" required placeholder="Ringkas masalah dalam satu kalimat"></div>
@@ -20,6 +30,17 @@ export function complaintFormHtml() {
 }
 
 export function mountComplaintForm() {
+  headingRoot = createRoot(document.querySelector('#rotating-complaint-text'))
+  headingRoot.render(createElement(RotatingText, {
+    texts: ['aduan', 'keluhan', 'saran', 'cerita'],
+    effect: 'slide',
+    direction: 'up',
+    splitBy: 'words',
+    rotationInterval: 2800,
+    auto: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    mainClassName: 'complaint-rotating-text',
+    splitLevelClassName: 'overflow-hidden',
+  }))
   const form = document.querySelector('#complaint-form')
   const syncForm = () => {
     const cat = form.elements.category.value
